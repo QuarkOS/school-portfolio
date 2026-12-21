@@ -1,6 +1,7 @@
 ---
 import { copy, person, site } from "../content";
 import Layout from "../layouts/Layout.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 
 const mailto = `mailto:${person.email}`;
@@ -44,10 +45,5 @@ const mailto = `mailto:${person.email}`;
       </p>
     </div>
   </main>
-  <footer class="border-t border-hair/60">
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6">
-      <p class="font-mono text-xs text-muted-foreground">{person.name} · {person.location}</p>
-      <p class="font-mono text-xs text-muted-foreground">{copy.footer.privacy}</p>
-    </div>
-  </footer>
+  <SiteFooter />
 </Layout>

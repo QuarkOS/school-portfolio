@@ -28,7 +28,6 @@ export const person = {
     "GitHub-Avatar: silberner Tigerkater mit rausgestreckter Zunge.",
 } as const;
 
-/** CurseForge snapshot from the 18 Dec 2026 Lebenslauf. */
 export const villagerDownloads = 3618;
 
 export const links = {
@@ -83,62 +82,34 @@ export const copy = {
     and: "und",
     grok: "Grok Bot",
     thing:
-      "Mein Ding ist KI, genauer das Setup rund um ein Modell: die Agents, Skills und Checks, die dasselbe Modell bessere Arbeit abliefern lassen.",
+      "Softwareentwickler aus Großarl, Informatik an der HTL Saalfelden. Mein Ding ist das Setup um ein Modell: Agents, Skills und Checks, damit dieselbe KI Arbeit abliefert, die ich mergen kann.",
   },
   about: {
     kicker: "Über mich",
-    heading: "Softwareentwickler aus Großarl",
-    paragraphs: [
-      "Ich komme aus Großarl und lerne Informatik an der HTL Saalfelden (5AHIF). Die meiste Zeit baue ich Software mit Cursor und Grok Bot — nicht das Modell selbst, sondern das Setup drumherum: Agents, Skills, Checks, damit dieselbe KI Arbeit abliefert, die ich mergen kann.",
-      "Mich interessiert, was sich auf einem echten Rechner prüfen lässt. Deshalb habe ich Pixie, ein kleines Pixel-Art-Modell, selbst trainiert, eine Minecraft-Mod auf CurseForge veröffentlicht und in Spring AI einen Patch gelandet, der Finish-Reasons über Anbieter hinweg gleich macht. Parallel läuft das Diplomprojekt für die Kindersachenbörse Goldegg.",
-    ],
   },
   education: {
     kicker: "Ausbildung",
-    school: {
-      name: "HTL Saalfelden",
-      place: "Salzburg",
-      track: "5AHIF Informatik",
-      dates: "2022–2027",
-      matura: "Matura voraussichtlich Mai/Juni 2027",
-      focusLabel: "Schwerpunkte",
-      focus:
-        "Programmierung, Data Science & Artificial Intelligence, Datenbanken und Netzwerksysteme.",
-      diplomaLabel: "Diplomprojekt",
-      diploma: "Kindersachenbörse Goldegg (laufend).",
-    },
-    internships: {
-      heading: "Sommerpraktika — Amari Austria GmbH",
-      company: "Aluminiumhersteller",
-      intro: "Zwei jeweils vierwöchige Sommerpraktika.",
-      items: [
-        {
-          when: "Sommer 2025",
-          body: "Lagersystem für automatische Lagerzuweisung und Verwaltung; allgemeine IT-Support-Aufgaben, Mitarbeiterlisten- und Lizenzverwaltung.",
-        },
-        {
-          when: "Sommer 2026",
-          body: "Excel-Automatisierung und Finanzprozesse sowie Automatisierung weiterer interner Abläufe mit Python und Datenbankabfragen.",
-        },
-      ],
-    },
-    community: {
-      heading: "Community",
-      role: "Build & Bot Ambassador · SpaceXSI Community, Salzburg",
-      dates: "10/26 – heute",
-      body: "Organisation von Tech-Events und Aufbau der lokalen Community in Salzburg. SpaceXSI ist Community-Arbeit, kein Arbeitgeber.",
-    },
+    items: [
+      {
+        name: "HTL Saalfelden",
+        dates: "2022–2027",
+        body: "5AHIF Informatik, Matura Mai/Juni 2027. Schwerpunkte: Programmierung, Data Science & AI, Datenbanken, Netzwerksysteme. Diplomprojekt: Kindersachenbörse Goldegg.",
+      },
+      {
+        name: "Amari Austria GmbH",
+        dates: "2025–2026",
+        body: "Zwei Sommerpraktika: Lagersystem und IT-Support (2025), Python/Excel/Finanz-Automatisierung (2026).",
+      },
+      {
+        name: "SpaceXSI Community",
+        dates: "10/26 – heute",
+        body: "Build & Bot Ambassador, Salzburg — Tech-Events und lokale Community. Kein Arbeitgeber.",
+      },
+    ],
   },
   projects: {
     kicker: "Projekte",
-    privateSource: "Quellcode nicht öffentlich (Firmen-/Privatprojekt)",
-    labels: {
-      problem: "Problem",
-      role: "Mein Anteil",
-      tech: "Technologien",
-      learned: "Was ich gelernt habe",
-      link: "Repository / Link",
-    },
+    privateSource: "Quellcode privat",
     items: [
       {
         slug: "quarks-reroll",
@@ -147,14 +118,10 @@ export const copy = {
         metric: "3.618 Downloads",
         image: {
           src: "/images/projects/reroll.jpg",
-          alt: "Icon der Minecraft-Mod Quark's Reroll von CurseForge.",
+          alt: "Icon der Minecraft-Mod Quark's Reroll.",
         },
-        problem:
-          "Villager-Trades von Hand neu zu würfeln dauert. Man will einen bestimmten Trade unter einem Preis — und klickt sonst den Arbeitsplatz immer wieder weg.",
-        role: "Die Mod von der Trade-Liste über den Reroll bis zum CurseForge-Release. Client-seitig für Fabric, Forge und NeoForge, inkl. Trade-Browser und Preisdeckel.",
-        learned:
-          "Eine Client-Mod über mehrere Loader und Minecraft-Versionen zu schiffen. Jede Release-Datei gilt nur für eine Version; UI muss in den Vanilla-Trade-Screen, nicht daneben.",
-        tags: ["Java", "Fabric", "Forge", "NeoForge"],
+        body: "Villager-Trades von Hand neu zu würfeln dauert. Die Java-Mod listet Trades und rollt den Arbeitsplatz, bis der Preis passt — Fabric, Forge, NeoForge. Dabei: eine Client-Mod über Loader und Versionen schiffen.",
+        tags: ["Java", "Fabric", "Forge"],
         links: [
           { label: "CurseForge", href: links.villagerReroller },
           { label: "GitHub", href: links.villagerRerollerGithub },
@@ -164,19 +131,14 @@ export const copy = {
         slug: "pixie",
         name: "Pixie",
         dates: "2026",
-        metric: "Live-Demo",
         image: {
           src: "/images/projects/pixie.png",
-          alt: "Pixie Sprite-Chat: Prompt eingeben, vier 16×16-Sprites zur Auswahl.",
+          alt: "Pixie Sprite-Chat, 16×16-Sprites.",
         },
-        problem:
-          "Pixel-Art-Sprites für Spiele von Hand zu zeichnen ist langsam. Fertige Bildmodelle malen Fotos, keine sauberen 16×16-Palette-Sprites.",
-        role: "Architektur, Training und Datenpipeline für zwei 66-Millionen-Parameter-Modelle (16×16 und 32×32) von Grund auf, plus die Chat-App mit Voting unter pixelart.emilioschwaiger.com.",
-        learned:
-          "Kleine autoregressive Modelle auf Palette-Indizes, Holdouts ernst zu nehmen, und dass Rohsamples ohne Ranker unbrauchbar sind — die Chat-App zieht deshalb mehrere Kandidaten und lässt wählen.",
-        tags: ["Python", "PyTorch", "CLIP", "Hugging Face"],
+        body: "Pixel-Art von Hand ist langsam, große Bildmodelle malen Fotos. Pixie ist ein selbst trainiertes 16×16-Modell plus Chat. Gelernt: kleine Modelle und dass Rohsamples ohne Ranker unbrauchbar sind.",
+        tags: ["Python", "PyTorch"],
         links: [
-          { label: "Live-Demo", href: links.pixie },
+          { label: "Demo", href: links.pixie },
           { label: "GitHub", href: links.pixieGithub },
         ],
       },
@@ -184,81 +146,35 @@ export const copy = {
         slug: "spring-ai",
         name: "Spring AI",
         dates: "2026",
-        metric: "Open-Source-Beitrag",
-        image: {
-          src: "/images/projects/spring-ai.png",
-          alt: "GitHub-Pull-Request #5190 in spring-projects/spring-ai, gemerged.",
-        },
-        problem:
-          "Jeder Anbieter nennt den Grund, warum ein Modell stoppt, anders: stop, end_turn, STOP, content_filter, refusal. Anwendungen mussten das selbst mappen.",
-        role: "FinishReasonCategory — eine einheitliche Klassifizierung über Anbieter. Pull Request #5190, übernommen und in Spring AI 2.1.0 veröffentlicht.",
-        learned:
-          "Wie ein großes Open-Source-Projekt reviewed, rebased und in ein Release kommt. Maintainer haben den Patch noch in die Chat-Models selbst gezogen; mein categorize(String) bleibt der Fallback.",
+        metric: "OSS-Beitrag",
+        body: "Jeder Anbieter nennt Finish-Reasons anders. PR #5190 fügt FinishReasonCategory hinzu, gemerged in Spring AI 2.1.0. Gelernt: wie ein großer OSS-Patch ins Release kommt.",
         tags: ["Java", "Spring AI"],
-        links: [{ label: "Pull Request #5190", href: links.springAiPr }],
+        links: [{ label: "PR #5190", href: links.springAiPr }],
       },
       {
         slug: "amari",
-        name: "Amari Lagersystem / Automatisierung",
+        name: "Amari Lagersystem",
         dates: "2025–2026",
-        metric: "Firmenprojekt",
-        image: {
-          src: "/images/projects/amari.jpg",
-          alt: "Produktionshalle von Amari Austria, Aluminiumhersteller.",
-        },
-        problem:
-          "Lagerplätze wurden von Hand zugewiesen. Im zweiten Sommer hingen Finanz- und Excel-Abläufe an wiederkehrender Handarbeit.",
-        role: "Sommer 2025: Lagersystem für automatische Zuweisung und Verwaltung, plus IT-Support, Mitarbeiterlisten und Lizenzen. Sommer 2026: Excel- und Finanzautomatisierung und weitere interne Abläufe mit Python und Datenbankabfragen.",
-        learned:
-          "Zuerst den Ablauf verstehen, dann automatisieren. Mitarbeiterlisten und Lizenzen sind kein Nebenschauplatz — wenn die Tabelle falsch ist, bleibt der Rest stehen.",
-        tags: ["Python", "Excel", "Microsoft SQL Server"],
-        links: [{ label: "Amari Austria", href: person.amariUrl }],
+        body: "Lager und Excel liefen von Hand. 2025 Lagersystem und IT-Support, 2026 Python/Excel/Finanz-Automatisierung.",
+        tags: ["Python", "Excel", "SQL Server"],
+        links: [{ label: "Amari", href: person.amariUrl }],
         privateSource: true,
       },
     ],
   },
   certificates: {
     kicker: "Zertifikate & Badges",
-    items: [
-      {
-        name: "Introduction To Java",
-        issuer: "Hyperskill / JetBrains Academy",
-      },
-    ],
-    skillsHeading: "Tech-Stack",
-    skills: [
-      { label: "Programmieren", body: "TypeScript, JavaScript, Python, Java" },
-      {
-        label: "Web & Daten",
-        body: "Node.js, Next.js, React, Astro, SQLite, Microsoft SQL Server",
-      },
-      {
-        label: "Tools",
-        body: "Git, GitHub, Docker, Vitest, Playwright, MCP, Cursor",
-      },
-      {
-        label: "Infrastruktur",
-        body: "Linux, Proxmox VE / LXC, Cloudflare Tunnel",
-      },
-      {
-        label: "Sprachen",
-        body: "Deutsch Muttersprache, Englisch Fließend",
-      },
-    ],
+    cert: "Introduction To Java — Hyperskill / JetBrains Academy.",
+    stack:
+      "TypeScript, JavaScript, Python, Java · Node.js, Next.js, React, Astro, SQLite, SQL Server · Git, Docker, Playwright, MCP, Cursor · Linux, Proxmox, Cloudflare Tunnel · Deutsch, Englisch fließend.",
   },
   goals: {
     kicker: "Ziele & Visionen",
-    heading: "Was als Nächstes kommt",
-    paragraphs: [
-      "Mich treibt an, Dinge zu bauen, die man anfassen kann: Agents, die auf einem Homelab geprüft werden, Modelle, die Sprites malen, Mods, die andere spielen. Nicht Folien, sondern Repos, Downloads, gemergte Patches.",
-      "Nach der Matura im Mai/Juni 2027 suche ich ein Sommerpraktikum 2027 in der Softwareentwicklung. Danach kommt der Zivildienst, und dann eine Stelle, in der ich praktische KI-Agenten-Tools und ML-Systeme baue.",
-      "Parallel will ich die Tech-Community in Salzburg über die SpaceXSI Community weiter aufbauen — Events, zu denen Leute wirklich kommen, nicht nur eine Gruppenchat-Leiche.",
-    ],
+    body: "Ich will praktische KI-Agenten-Tools und ML-Systeme bauen. Nach der Matura (Mai/Juni 2027) ein Sommerpraktikum in der Softwareentwicklung, parallel die Tech-Community in Salzburg über SpaceXSI ausbauen.",
   },
   contact: {
     kicker: "Kontakt",
     heading: "Schreib mir.",
-    body: "E-Mail ist der kürzeste Weg. Lebenslauf liegt als PDF bereit.",
   },
   impressum: {
     kicker: "Impressum",
@@ -276,8 +192,8 @@ export const copy = {
       "Keine Tracker, keine Cookies, keine Analyse-Skripte. Schriftarten sind lokal unter /fonts gehostet — es gibt keine Anfrage an Google Fonts oder andere Font-CDNs.",
   },
   footer: {
+    line: "Emilio Schwaiger · Großarl, Österreich · Impressum · Keine Tracker",
     impressum: "Impressum",
-    privacy: "Keine Tracker, keine Cookies.",
   },
   notFound: {
     title: "Diese Seite gibt es nicht.",

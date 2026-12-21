@@ -61,8 +61,6 @@ const required = [
   "images/grokbot.png",
   "images/projects/pixie.png",
   "images/projects/reroll.jpg",
-  "images/projects/spring-ai.png",
-  "images/projects/amari.jpg",
   "fonts/syne-latin.woff2",
   "fonts/plex-sans-latin.woff2",
 ];

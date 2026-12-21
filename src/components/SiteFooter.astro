@@ -1,0 +1,13 @@
+---
+import { copy, person } from "../content";
+---
+
+<footer class="border-t border-hair/60">
+  <p class="mx-auto max-w-5xl px-4 py-5 font-mono text-xs text-muted-foreground sm:px-6">
+    {person.name} · {person.location} ·
+    <a href="/impressum" class="underline decoration-hair underline-offset-4 hover:text-foreground">
+      {copy.footer.impressum}
+    </a>
+    · Keine Tracker
+  </p>
+</footer>

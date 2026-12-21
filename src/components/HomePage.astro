@@ -2,16 +2,16 @@
 import { copy, links, nav, person } from "../content";
 import Icons from "./Icons.astro";
 import SectionRail from "./SectionRail.astro";
+import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
 
 const [emailLocal, emailDomain] = person.email.split("@");
 const mailto = `mailto:${person.email}`;
-const labels = copy.projects.labels;
 ---
 
 <SiteHeader />
 <main class="flex-1 bg-background">
-  <div class="mx-auto max-w-5xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:flex lg:gap-10">
+  <div class="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:flex lg:gap-10">
     <SectionRail />
     <div class="mx-auto w-full min-w-0 max-w-3xl lg:mx-0">
       <header>
@@ -38,10 +38,9 @@ const labels = copy.projects.labels;
         class="mt-10 flex scroll-mt-20 flex-col gap-8 sm:mt-12 md:flex-row md:items-center md:gap-10"
       >
         <div class="min-w-0">
-          <p class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">{copy.about.kicker}</p>
           <h2
             id="hero-heading"
-            class="mt-3 font-display text-[clamp(1.45rem,4.2vw,2.15rem)] leading-[1.25] font-medium tracking-tight"
+            class="font-display text-[clamp(1.45rem,4.2vw,2.15rem)] leading-[1.25] font-medium tracking-tight"
           >
             {copy.hero.line1}{" "}
             <span class="inline-flex items-center gap-1.5 whitespace-nowrap align-middle">
@@ -63,24 +62,16 @@ const labels = copy.projects.labels;
           <p class="mt-4 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted-foreground">
             {copy.hero.thing}
           </p>
-          <p class="mt-4 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted-foreground">
-            {copy.about.paragraphs[0]}
-          </p>
-          <p class="mt-3 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted-foreground">
-            {copy.about.paragraphs[1]}
-          </p>
         </div>
         <div class="hidden w-full max-w-[18rem] shrink-0 md:block">
-          <div class="relative w-full">
-            <div class="relative aspect-square overflow-hidden rounded-[var(--radius)] border border-hair bg-secondary">
-              <img
-                alt={person.avatarAlt}
-                width="460"
-                height="460"
-                class="size-full object-cover"
-                src="/images/avatar.png"
-              />
-            </div>
+          <div class="relative aspect-square overflow-hidden rounded-[var(--radius)] border border-hair bg-secondary">
+            <img
+              alt={person.avatarAlt}
+              width="460"
+              height="460"
+              class="size-full object-cover"
+              src="/images/avatar.png"
+            />
           </div>
         </div>
       </section>
@@ -92,69 +83,19 @@ const labels = copy.projects.labels;
         >
           {copy.education.kicker}
         </h2>
-
-        <article class="mt-4 border-t border-hair py-4">
-          <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4">
-            <div class="min-w-0">
-              <p class="font-medium">{copy.education.school.name}</p>
-              <p class="mt-0.5 text-sm text-muted-foreground">
-                {copy.education.school.place} · {copy.education.school.track}
-              </p>
-            </div>
-            <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-              {copy.education.school.dates}
-            </span>
-          </div>
-          <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.education.school.matura}</p>
-          <dl class="mt-4 space-y-3">
-            <div>
-              <dt class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                {copy.education.school.focusLabel}
-              </dt>
-              <dd class="mt-1 text-sm leading-relaxed">{copy.education.school.focus}</dd>
-            </div>
-            <div>
-              <dt class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                {copy.education.school.diplomaLabel}
-              </dt>
-              <dd class="mt-1 text-sm leading-relaxed">{copy.education.school.diploma}</dd>
-            </div>
-          </dl>
-        </article>
-
-        <article class="border-b border-t border-hair py-4">
-          <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4">
-            <div class="min-w-0">
-              <p class="font-medium">{copy.education.internships.heading}</p>
-              <p class="mt-0.5 text-sm text-muted-foreground">{copy.education.internships.company}</p>
-            </div>
-            <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">2025–2026</span>
-          </div>
-          <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.education.internships.intro}</p>
-          <ul class="mt-3 space-y-3">
-            {
-              copy.education.internships.items.map((item) => (
-                <li>
-                  <p class="font-mono text-[11px] tracking-[0.14em] text-mark uppercase">{item.when}</p>
-                  <p class="mt-1 text-sm leading-relaxed">{item.body}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </article>
-
-        <article class="border-b border-hair py-4">
-          <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4">
-            <div class="min-w-0">
-              <p class="font-medium">{copy.education.community.heading}</p>
-              <p class="mt-0.5 text-sm text-muted-foreground">{copy.education.community.role}</p>
-            </div>
-            <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-              {copy.education.community.dates}
-            </span>
-          </div>
-          <p class="mt-3 text-sm leading-relaxed">{copy.education.community.body}</p>
-        </article>
+        <ul class="mt-4 border-t border-hair">
+          {
+            copy.education.items.map((item) => (
+              <li class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-hair py-3">
+                <div class="min-w-0">
+                  <p class="font-medium">{item.name}</p>
+                  <p class="mt-0.5 text-sm leading-snug text-muted-foreground">{item.body}</p>
+                </div>
+                <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">{item.dates}</span>
+              </li>
+            ))
+          }
+        </ul>
       </section>
 
       <section id="projekte" aria-labelledby="projekte-heading" class="mt-16 scroll-mt-20">
@@ -167,77 +108,61 @@ const labels = copy.projects.labels;
         <ul class="mt-4 border-t border-hair">
           {
             copy.projects.items.map((project) => (
-              <li class="border-b border-hair py-6">
-                <div class="overflow-hidden rounded-[var(--radius)] border border-hair bg-secondary">
-                  <img
-                    src={project.image.src}
-                    alt={project.image.alt}
-                    width="1200"
-                    height="675"
-                    class="aspect-video w-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4">
-                  <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span class="font-medium">{project.name}</span>
-                    <span class="font-mono text-xs tabular-nums text-mark">{project.metric}</span>
-                  </p>
-                  <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                    {project.dates}
-                  </span>
-                </div>
-                <dl class="mt-4 space-y-3">
-                  <div>
-                    <dt class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                      {labels.problem}
-                    </dt>
-                    <dd class="mt-1 text-sm leading-relaxed text-muted-foreground">{project.problem}</dd>
+              <li class="border-b border-hair py-4">
+                <div class="flex gap-4">
+                  {"image" in project && project.image ? (
+                    <img
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      width="112"
+                      height="112"
+                      class="hidden size-28 shrink-0 rounded-[var(--radius)] border border-hair bg-secondary object-cover md:block"
+                      loading="lazy"
+                    />
+                  ) : null}
+                  <div class="min-w-0 flex-1">
+                    <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4">
+                      <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <span class="font-medium">{project.name}</span>
+                        {"metric" in project && project.metric ? (
+                          <span class="font-mono text-xs tabular-nums text-mark">{project.metric}</span>
+                        ) : null}
+                      </p>
+                      <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                        {project.dates}
+                      </span>
+                    </div>
+                    <p class="mt-1 text-sm leading-snug text-muted-foreground">{project.body}</p>
+                    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        {project.tags.map((tag) => (
+                          <span class="rounded-[var(--radius)] border border-hair px-2 py-0.5 font-mono text-[11px] leading-tight text-muted-foreground">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                        {project.links.map((link) => (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group inline-flex items-center gap-1 underline decoration-hair underline-offset-4 hover:text-foreground hover:decoration-foreground"
+                          >
+                            {link.label}
+                            <Icons
+                              name="arrow"
+                              class="size-3 shrink-0 text-muted-foreground group-hover:text-foreground"
+                            />
+                            <span class="sr-only"> ({nav.opensInNewTab})</span>
+                          </a>
+                        ))}
+                        {"privateSource" in project && project.privateSource ? (
+                          <span>{copy.projects.privateSource}</span>
+                        ) : null}
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <dt class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                      {labels.role}
-                    </dt>
-                    <dd class="mt-1 text-sm leading-relaxed text-muted-foreground">{project.role}</dd>
-                  </div>
-                  <div>
-                    <dt class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                      {labels.learned}
-                    </dt>
-                    <dd class="mt-1 text-sm leading-relaxed text-muted-foreground">{project.learned}</dd>
-                  </div>
-                  <div>
-                    <dt class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                      {labels.link}
-                    </dt>
-                    <dd class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-                      {project.links.map((link) => (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="group inline-flex items-center gap-1 underline decoration-hair underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
-                        >
-                          {link.label}
-                          <Icons
-                            name="arrow"
-                            class="size-3 shrink-0 text-muted-foreground group-hover:text-foreground"
-                          />
-                          <span class="sr-only"> ({nav.opensInNewTab})</span>
-                        </a>
-                      ))}
-                    </dd>
-                    {"privateSource" in project && project.privateSource ? (
-                      <p class="mt-2 text-sm text-muted-foreground">{copy.projects.privateSource}</p>
-                    ) : null}
-                  </div>
-                </dl>
-                <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span class="rounded-[var(--radius)] border border-hair px-2 py-0.5 font-mono text-[11px] leading-tight text-muted-foreground">
-                      {tag}
-                    </span>
-                  ))}
                 </div>
               </li>
             ))
@@ -245,59 +170,30 @@ const labels = copy.projects.labels;
         </ul>
       </section>
 
-      <section id="zertifikate" aria-labelledby="zertifikate-heading" class="mt-16 scroll-mt-20">
+      <section id="zertifikate" aria-labelledby="zertifikate-heading" class="mt-14 scroll-mt-20">
         <h2
           id="zertifikate-heading"
           class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
         >
           {copy.certificates.kicker}
         </h2>
-        <ul class="mt-4 border-t border-hair">
-          {
-            copy.certificates.items.map((item) => (
-              <li class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-hair py-3">
-                <div class="min-w-0">
-                  <p class="font-medium">{item.name}</p>
-                  <p class="mt-0.5 text-sm text-muted-foreground">{item.issuer}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-        <h3 class="mt-8 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
-          {copy.certificates.skillsHeading}
-        </h3>
-        <dl class="mt-4 space-y-2 rounded-[var(--radius)] bg-muted px-4 py-4 font-mono text-sm leading-relaxed">
-          {
-            copy.certificates.skills.map((skill) => (
-              <div class="flex flex-col gap-1 sm:flex-row sm:gap-3">
-                <dt class="w-28 shrink-0 text-muted-foreground">{skill.label}</dt>
-                <dd class="min-w-0 break-words">{skill.body}</dd>
-              </div>
-            ))
-          }
-        </dl>
+        <p class="mt-4 text-sm leading-snug">{copy.certificates.cert}</p>
+        <p class="mt-2 text-sm leading-snug text-muted-foreground">{copy.certificates.stack}</p>
       </section>
 
-      <section id="ziele" aria-labelledby="ziele-heading" class="mt-16 scroll-mt-20">
+      <section id="ziele" aria-labelledby="ziele-heading" class="mt-14 scroll-mt-20">
         <h2 id="ziele-heading" class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
           {copy.goals.kicker}
         </h2>
-        <h3 class="mt-4 font-display text-xl font-medium tracking-tight">{copy.goals.heading}</h3>
-        {
-          copy.goals.paragraphs.map((paragraph) => (
-            <p class="mt-3 max-w-prose text-sm leading-relaxed text-muted-foreground">{paragraph}</p>
-          ))
-        }
+        <p class="mt-4 max-w-prose text-sm leading-snug text-muted-foreground">{copy.goals.body}</p>
       </section>
 
-      <section id="kontakt" aria-labelledby="kontakt-heading" class="mt-16 scroll-mt-20">
+      <section id="kontakt" aria-labelledby="kontakt-heading" class="mt-14 scroll-mt-20">
         <div class="rounded-[var(--radius)] bg-muted px-4 py-5">
           <h2 id="kontakt-heading" class="font-display text-xl font-medium tracking-tight">
             {copy.contact.heading}
           </h2>
-          <p class="mt-3 max-w-prose text-sm text-muted-foreground">{copy.contact.body}</p>
-          <div class="mt-5 flex flex-col items-start gap-y-3">
+          <div class="mt-4 flex flex-col items-start gap-y-3">
             <a
               href={mailto}
               class="inline-flex max-w-full flex-wrap items-center gap-2 rounded-[var(--radius)] bg-primary px-3 py-2 text-sm font-medium break-words text-primary-foreground"
@@ -310,9 +206,8 @@ const labels = copy.projects.labels;
             <a
               href={links.lebenslauf.href}
               download={links.lebenslauf.download}
-              class="inline-flex items-center gap-1.5 text-sm font-medium underline decoration-hair underline-offset-4 hover:decoration-foreground"
+              class="inline-flex items-center gap-1.5 text-sm underline decoration-hair underline-offset-4 hover:decoration-foreground"
             >
-              <Icons name="download" class="size-4" />
               {nav.downloadCv}
             </a>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -321,7 +216,7 @@ const labels = copy.projects.labels;
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X"
-                class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-opacity hover:text-foreground hover:opacity-100"
+                class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
               >
                 <Icons name="x" />X
               </a>
@@ -330,7 +225,7 @@ const labels = copy.projects.labels;
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-opacity hover:text-foreground hover:opacity-100"
+                class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
               >
                 <Icons name="github" />GitHub
               </a>
@@ -339,7 +234,7 @@ const labels = copy.projects.labels;
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-opacity hover:text-foreground hover:opacity-100"
+                class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
               >
                 <Icons name="linkedin" />LinkedIn
               </a>
@@ -347,59 +242,10 @@ const labels = copy.projects.labels;
           </div>
         </div>
       </section>
-
-      <section id="impressum" aria-labelledby="impressum-heading" class="mt-16 scroll-mt-20">
-        <h2
-          id="impressum-heading"
-          class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
-        >
-          {copy.impressum.kicker}
-        </h2>
-        <p class="mt-4 text-sm text-muted-foreground">{copy.impressum.law}</p>
-        <dl class="mt-4 space-y-2 rounded-[var(--radius)] bg-muted px-4 py-4 font-mono text-sm leading-relaxed">
-          <div class="flex gap-3">
-            <dt class="w-24 shrink-0 text-muted-foreground">{copy.impressum.nameLabel}</dt>
-            <dd class="min-w-0 break-words">{copy.impressum.name}</dd>
-          </div>
-          <div class="flex gap-3">
-            <dt class="w-24 shrink-0 text-muted-foreground">{copy.impressum.placeLabel}</dt>
-            <dd class="min-w-0 break-words">{copy.impressum.place}</dd>
-          </div>
-          <div class="flex gap-3">
-            <dt class="w-24 shrink-0 text-muted-foreground">{copy.impressum.emailLabel}</dt>
-            <dd class="min-w-0 break-words">
-              <a href={mailto} class="underline decoration-hair underline-offset-4 hover:decoration-foreground">
-                {copy.impressum.email}
-              </a>
-            </dd>
-          </div>
-        </dl>
-        <p class="mt-4 max-w-prose text-sm leading-relaxed text-muted-foreground">{copy.impressum.note}</p>
-        <h3 class="mt-6 font-medium">{copy.impressum.privacyHeading}</h3>
-        <p class="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-          {copy.impressum.privacy}
-        </p>
-        <p class="mt-4">
-          <a href="/impressum" class="text-sm underline decoration-hair underline-offset-4 hover:decoration-foreground">
-            {copy.footer.impressum} →
-          </a>
-        </p>
-      </section>
     </div>
   </div>
 </main>
-
-<footer class="border-t border-hair/60">
-  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6">
-    <p class="font-mono text-xs text-muted-foreground">{person.name} · {person.location}</p>
-    <div class="flex items-center gap-4">
-      <a href="/impressum" class="font-mono text-xs text-muted-foreground underline decoration-hair underline-offset-4 hover:text-foreground">
-        {copy.footer.impressum}
-      </a>
-      <p class="font-mono text-xs text-muted-foreground">{copy.footer.privacy}</p>
-    </div>
-  </div>
-</footer>
+<SiteFooter />
 
 <script is:inline>
   (function () {
