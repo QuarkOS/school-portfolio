@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild EN/DE CVs from the live portfolio PDFs, without a phone number."""
+"""Rebuild EN/DE CVs to match QuarkOS/site public PDFs (18 Dec 2026), without a phone number."""
 
 from pathlib import Path
 
@@ -23,149 +23,72 @@ LINKS = {
     "linkedin": "https://www.linkedin.com/in/emilio-schwaiger-429948328/",
     "github": "https://github.com/QuarkOS",
     "portfolio": "https://emilioschwaiger.com",
-    "cairn": "https://github.com/QuarkOS/Cairn",
-    "pifusion": "https://github.com/QuarkOS/Pi-Fusion",
+    "pixie": "https://pixelart.emilioschwaiger.com",
 }
 
 
 def styles():
     base = getSampleStyleSheet()
-    s = {
+    return {
         "name": ParagraphStyle(
-            "Name",
-            parent=base["Title"],
-            fontName="Times-Bold",
-            fontSize=22,
-            leading=26,
-            alignment=TA_CENTER,
-            spaceAfter=4,
+            "Name", parent=base["Title"], fontName="Times-Bold",
+            fontSize=22, leading=26, alignment=TA_CENTER, spaceAfter=4,
         ),
         "contact": ParagraphStyle(
-            "Contact",
-            parent=base["Normal"],
-            fontName="Times-Roman",
-            fontSize=9.5,
-            leading=12,
-            alignment=TA_CENTER,
-            spaceAfter=8,
+            "Contact", parent=base["Normal"], fontName="Times-Roman",
+            fontSize=9.5, leading=12, alignment=TA_CENTER, spaceAfter=8,
         ),
         "role": ParagraphStyle(
-            "Role",
-            parent=base["Normal"],
-            fontName="Times-Bold",
-            fontSize=12,
-            leading=15,
-            alignment=TA_CENTER,
-            spaceAfter=6,
+            "Role", parent=base["Normal"], fontName="Times-Bold",
+            fontSize=12, leading=15, alignment=TA_CENTER, spaceAfter=6,
         ),
         "summary": ParagraphStyle(
-            "Summary",
-            parent=base["Normal"],
-            fontName="Times-Roman",
-            fontSize=10,
-            leading=13,
-            alignment=TA_JUSTIFY,
-            spaceAfter=10,
+            "Summary", parent=base["Normal"], fontName="Times-Roman",
+            fontSize=10, leading=13, alignment=TA_JUSTIFY, spaceAfter=10,
         ),
         "h2": ParagraphStyle(
-            "H2",
-            parent=base["Normal"],
-            fontName="Times-Bold",
-            fontSize=12,
-            leading=15,
-            spaceBefore=8,
-            spaceAfter=2,
-            borderPadding=0,
+            "H2", parent=base["Normal"], fontName="Times-Bold",
+            fontSize=12, leading=15, spaceBefore=8, spaceAfter=2,
         ),
         "jobTitle": ParagraphStyle(
-            "JobTitle",
-            parent=base["Normal"],
-            fontName="Times-Bold",
-            fontSize=10.5,
-            leading=13,
+            "JobTitle", parent=base["Normal"], fontName="Times-Bold",
+            fontSize=10.5, leading=13,
         ),
         "jobMeta": ParagraphStyle(
-            "JobMeta",
-            parent=base["Normal"],
-            fontName="Times-Italic",
-            fontSize=10,
-            leading=13,
+            "JobMeta", parent=base["Normal"], fontName="Times-Italic",
+            fontSize=10, leading=13,
         ),
         "date": ParagraphStyle(
-            "Date",
-            parent=base["Normal"],
-            fontName="Times-Roman",
-            fontSize=10,
-            leading=13,
-            alignment=TA_RIGHT,
+            "Date", parent=base["Normal"], fontName="Times-Roman",
+            fontSize=10, leading=13, alignment=TA_RIGHT,
         ),
         "body": ParagraphStyle(
-            "Body",
-            parent=base["Normal"],
-            fontName="Times-Roman",
-            fontSize=10,
-            leading=13,
+            "Body", parent=base["Normal"], fontName="Times-Roman",
+            fontSize=10, leading=13,
         ),
         "bullet": ParagraphStyle(
-            "Bullet",
-            parent=base["Normal"],
-            fontName="Times-Roman",
-            fontSize=10,
-            leading=13,
+            "Bullet", parent=base["Normal"], fontName="Times-Roman",
+            fontSize=10, leading=13,
         ),
         "projTitle": ParagraphStyle(
-            "ProjTitle",
-            parent=base["Normal"],
-            fontName="Times-Bold",
-            fontSize=10.5,
-            leading=13,
-            spaceBefore=4,
+            "ProjTitle", parent=base["Normal"], fontName="Times-Bold",
+            fontSize=10.5, leading=13, spaceBefore=4,
         ),
         "skillLabel": ParagraphStyle(
-            "SkillLabel",
-            parent=base["Normal"],
-            fontName="Times-Bold",
-            fontSize=10,
-            leading=13,
+            "SkillLabel", parent=base["Normal"], fontName="Times-Bold",
+            fontSize=10, leading=13,
         ),
         "skillBody": ParagraphStyle(
-            "SkillBody",
-            parent=base["Normal"],
-            fontName="Times-Roman",
-            fontSize=10,
-            leading=13,
+            "SkillBody", parent=base["Normal"], fontName="Times-Roman",
+            fontSize=10, leading=13,
         ),
     }
-    return s
 
 
 def rule():
     t = Table([[""]], colWidths=[170 * mm], rowHeights=[0.6])
     t.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 1, "black")]))
     return t
-
-
-def job(s, title, dates, italic, bullets):
-    head = Table(
-        [
-            [
-                Paragraph(title, s["jobTitle"]),
-                Paragraph(dates, s["date"]),
-            ]
-        ],
-        colWidths=[130 * mm, 40 * mm],
-    )
-    head.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
-    items = [
-        ListItem(Paragraph(b, s["bullet"]), leftIndent=8, bulletColor="black")
-        for b in bullets
-    ]
-    return [
-        head,
-        Paragraph(italic, s["jobMeta"]),
-        ListFlowable(items, bulletType="bullet", start="circle", leftIndent=14, bulletFontSize=8),
-        Spacer(1, 4),
-    ]
 
 
 def skill_row(s, label, body):
@@ -196,16 +119,21 @@ def contact_line(place, email):
     )
 
 
+def bullets(s, items):
+    return ListFlowable(
+        [ListItem(Paragraph(b, s["bullet"]), leftIndent=8, bulletColor="black") for b in items],
+        bulletType="bullet",
+        start="circle",
+        leftIndent=14,
+        bulletFontSize=8,
+    )
+
+
 def build_en(path: Path, s):
     doc = SimpleDocTemplate(
-        str(path),
-        pagesize=A4,
-        leftMargin=18 * mm,
-        rightMargin=18 * mm,
-        topMargin=16 * mm,
-        bottomMargin=16 * mm,
-        title="CV Emilio Schwaiger",
-        author="Emilio Schwaiger",
+        str(path), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
+        topMargin=16 * mm, bottomMargin=16 * mm,
+        title="CV Emilio Schwaiger", author="Emilio Schwaiger",
     )
     story = [
         Paragraph("Emilio Schwaiger", s["name"]),
@@ -215,70 +143,48 @@ def build_en(path: Path, s):
             "Software engineer building with multi-agent AI (Cursor + Grok Bots). HTL Saalfelden Informatik; Matura expected 2027.",
             s["summary"],
         ),
+        Paragraph("COMMUNITY", s["h2"]),
+        rule(),
+        Spacer(1, 6),
+        Table(
+            [[
+                Paragraph("Build &amp; Bot Ambassador · SpaceXSI Community, Salzburg", s["jobTitle"]),
+                Paragraph("10/26 – present", s["date"]),
+            ]],
+            colWidths=[130 * mm, 40 * mm],
+        ),
+        Paragraph("Organizing tech events and the local community in Salzburg.", s["body"]),
         Paragraph("INTERNSHIPS", s["h2"]),
         rule(),
         Spacer(1, 6),
-        *job(
-            s,
-            "Bauen &amp; Wohnen",
-            "07/2022–08/2022",
-            "Carpentry company",
-            [
-                "Duration: 4 weeks",
-                "Tasks: Mix of workshop work and IT projects, including installing a UniFi system to improve the network",
-            ],
+        Table(
+            [[
+                Paragraph("Amari Austria GmbH", s["jobTitle"]),
+                Paragraph("2025–2026", s["date"]),
+            ]],
+            colWidths=[130 * mm, 40 * mm],
         ),
-        *job(
-            s,
-            "Bauen &amp; Wohnen",
-            "07/2023–08/2023",
-            "Carpentry company",
-            [
-                "Duration: 4 weeks",
-                "Tasks: General IT work, including IT support and improvements to existing software",
-            ],
-        ),
-        *job(
-            s,
-            "Amari Austria GmbH",
-            "07/2025–08/2025",
-            "Aluminum manufacturer",
-            [
-                "Duration: 4 weeks",
-                "Tasks: Built a warehouse system for automatic allocation and management.",
-                "General IT support, employee lists, and license management",
-            ],
-        ),
-        *job(
-            s,
-            "Amari Austria GmbH",
-            "07/2026–08/2026",
-            "Aluminum manufacturer",
-            [
-                "Duration: 4 weeks",
-                "Tasks: Excel automation and finance processes with Python and database queries",
-            ],
-        ),
+        Paragraph("Aluminum manufacturer", s["jobMeta"]),
+        bullets(s, [
+            "Two 4-week summer internships",
+            "Summer 2025: Built a warehouse system for automatic allocation and management. General IT support, employee lists, and license management.",
+            "Summer 2026: Excel and finance automation, plus other internal process automation, with Python and database queries.",
+        ]),
         Paragraph("PROJECTS", s["h2"]),
         rule(),
-        Paragraph("Cairn (Open Source)", s["projTitle"]),
+        Paragraph("Quark's Reroll", s["projTitle"]),
         Paragraph(
-            f'Typed facts for AI agents: agents store, recall, and retract knowledge over JSON or MCP, also as a Cursor plugin. TypeScript, Node.js. On npm as @quarkos/cairn (version 0.5.0). <link href="{LINKS["cairn"]}"><u>github.com/QuarkOS/Cairn</u></link>',
+            "Java Minecraft mod on CurseForge. Lists every villager trade and rerolls until a chosen offer is cheap enough. 3,618 CurseForge downloads (as of 18 Dec 2026).",
             s["body"],
         ),
-        Paragraph("Pi-Fusion (Open Source)", s["projTitle"]),
+        Paragraph("Pixie", s["projTitle"]),
         Paragraph(
-            f'Lets multiple AI models deliberate on a task together, as an extension for the Pi Coding Agent. TypeScript, Node.js. On npm as @quarkos/pi-fusion (version 1.0.12). <link href="{LINKS["pifusion"]}"><u>github.com/QuarkOS/Pi-Fusion</u></link>',
+            f'Pixel-art model trained from scratch. Live demo at <link href="{LINKS["pixie"]}"><u>pixelart.emilioschwaiger.com</u></link>.',
             s["body"],
         ),
-        Paragraph("QStack", s["projTitle"]),
+        Paragraph("Spring AI (Open Source contribution)", s["projTitle"]),
         Paragraph(
-            "Verification on real Ubuntu, Fedora, and Windows VMs — proves changes beyond compile checks.",
-            s["body"],
-        ),
-        Paragraph("Homelab", s["projTitle"]),
-        Paragraph(
-            f'Self-hosted on Proxmox (LXC) behind Cloudflare Tunnel and Access: <link href="{LINKS["portfolio"]}"><u>Portfolio</u></link>, Factorio blueprint gallery, file upload with Google login, and throwaway VMs for testing.',
+            "Contributed a unified finish-reason classification that works the same across model providers. Merged and released in Spring AI 2.1.0.",
             s["body"],
         ),
         Paragraph("EDUCATION", s["h2"]),
@@ -286,14 +192,8 @@ def build_en(path: Path, s):
         Spacer(1, 4),
         Table(
             [
-                [
-                    Paragraph("HTL SAALFELDEN", s["jobTitle"]),
-                    Paragraph("Salzburg, AT", s["date"]),
-                ],
-                [
-                    Paragraph("Informatik (Matura expected 2027)", s["jobMeta"]),
-                    Paragraph("2022–2027", s["date"]),
-                ],
+                [Paragraph("HTL SAALFELDEN", s["jobTitle"]), Paragraph("Salzburg, AT", s["date"])],
+                [Paragraph("Informatik (Matura expected 2027)", s["jobMeta"]), Paragraph("2022–2027", s["date"])],
             ],
             colWidths=[130 * mm, 40 * mm],
         ),
@@ -302,26 +202,15 @@ def build_en(path: Path, s):
             "Focus areas: programming, data science &amp; artificial intelligence, databases, and networking",
             s["body"],
         ),
+        Paragraph("Currently working on the Diplomprojekt for Kindersachenbörse Goldegg.", s["body"]),
         Paragraph("CERTIFICATES &amp; SKILLS", s["h2"]),
         rule(),
         Spacer(1, 6),
         skill_row(s, "Certificates:", "Introduction To Java – Hyperskill / JetBrains Academy"),
-        skill_row(s, "Programming:", "TypeScript, JavaScript, Python, Java, C#, C, GLSL"),
-        skill_row(
-            s,
-            "Web &amp; data:",
-            "Node.js, Next.js, React, Auth.js (Google OAuth), SQLite, Drizzle, Microsoft SQL Server, Excel automation",
-        ),
-        skill_row(
-            s,
-            "Testing &amp; tools:",
-            "Vitest, Playwright, Git, GitHub, npm, Docker, MCP, AI coding agents (Cursor)",
-        ),
-        skill_row(
-            s,
-            "Infrastructure:",
-            "Linux (Fedora, Debian), Proxmox VE / LXC, Cloudflare Tunnel and Access, systemd, UniFi",
-        ),
+        skill_row(s, "Programming:", "TypeScript, JavaScript, Python, Java"),
+        skill_row(s, "Web &amp; data:", "Node.js, Next.js, React, SQLite, Microsoft SQL Server"),
+        skill_row(s, "Testing &amp; tools:", "Git, GitHub, Docker, Vitest, Playwright, MCP, AI coding agents (Cursor)"),
+        skill_row(s, "Infrastructure:", "Linux, Proxmox VE / LXC, Cloudflare Tunnel"),
         skill_row(s, "Languages:", "German (native), English (fluent)"),
     ]
     doc.build(story)
@@ -329,14 +218,9 @@ def build_en(path: Path, s):
 
 def build_de(path: Path, s):
     doc = SimpleDocTemplate(
-        str(path),
-        pagesize=A4,
-        leftMargin=18 * mm,
-        rightMargin=18 * mm,
-        topMargin=16 * mm,
-        bottomMargin=16 * mm,
-        title="Lebenslauf Emilio Schwaiger",
-        author="Emilio Schwaiger",
+        str(path), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
+        topMargin=16 * mm, bottomMargin=16 * mm,
+        title="Lebenslauf Emilio Schwaiger", author="Emilio Schwaiger",
     )
     story = [
         Paragraph("Emilio Schwaiger", s["name"]),
@@ -346,70 +230,48 @@ def build_de(path: Path, s):
             "Softwareentwickler mit Multi-Agent-KI (Cursor + Grok Bots). Informatik an der HTL Saalfelden; Matura voraussichtlich 2027.",
             s["summary"],
         ),
+        Paragraph("COMMUNITY", s["h2"]),
+        rule(),
+        Spacer(1, 6),
+        Table(
+            [[
+                Paragraph("Build &amp; Bot Ambassador · SpaceXSI Community, Salzburg", s["jobTitle"]),
+                Paragraph("10/26 – heute", s["date"]),
+            ]],
+            colWidths=[130 * mm, 40 * mm],
+        ),
+        Paragraph("Organisation von Tech-Events und der lokalen Community in Salzburg.", s["body"]),
         Paragraph("PRAKTIKA", s["h2"]),
         rule(),
         Spacer(1, 6),
-        *job(
-            s,
-            "Bauen &amp; Wohnen",
-            "07/2022–08/2022",
-            "Tischler-Unternehmen",
-            [
-                "Dauer: 4 Wochen",
-                "Tätigkeiten: Kombination von handwerklichen Aufgaben und Informatikprojekten, einschließlich der Installation eines UniFi-Systems zur Verbesserung der Netzwerkstruktur",
-            ],
+        Table(
+            [[
+                Paragraph("Amari Austria GmbH", s["jobTitle"]),
+                Paragraph("2025–2026", s["date"]),
+            ]],
+            colWidths=[130 * mm, 40 * mm],
         ),
-        *job(
-            s,
-            "Bauen &amp; Wohnen",
-            "07/2023–08/2023",
-            "Tischler-Unternehmen",
-            [
-                "Dauer: 4 Wochen",
-                "Tätigkeiten: Allgemeine Informatikaufgaben, inkl. IT-Support und Verbesserungen an den bereits bestehenden Softwarelösungen",
-            ],
-        ),
-        *job(
-            s,
-            "Amari Austria GmbH",
-            "07/2025–08/2025",
-            "Aluminiumhersteller",
-            [
-                "Dauer: 4 Wochen",
-                "Tätigkeiten: Lagersystem erstellt für automatische Lagerzuweisung und Verwaltung.",
-                "Allgemeinere IT-Support-Aufgaben, Mitarbeiterlisten- und Lizenzverwaltung",
-            ],
-        ),
-        *job(
-            s,
-            "Amari Austria GmbH",
-            "07/2026–08/2026",
-            "Aluminiumhersteller",
-            [
-                "Dauer: 4 Wochen",
-                "Tätigkeiten: Excel-Automatisierung und Finanzprozesse mit Python und Datenbankabfragen",
-            ],
-        ),
+        Paragraph("Aluminiumhersteller", s["jobMeta"]),
+        bullets(s, [
+            "Zwei jeweils vierwöchige Sommerpraktika",
+            "Sommer 2025: Lagersystem für automatische Lagerzuweisung und Verwaltung. Allgemeine IT-Support-Aufgaben, Mitarbeiterlisten- und Lizenzverwaltung.",
+            "Sommer 2026: Excel-Automatisierung und Finanzprozesse sowie Automatisierung weiterer interner Abläufe, mit Python und Datenbankabfragen.",
+        ]),
         Paragraph("PROJEKTE", s["h2"]),
         rule(),
-        Paragraph("Cairn (Open Source)", s["projTitle"]),
+        Paragraph("Quark's Reroll", s["projTitle"]),
         Paragraph(
-            f'Typisierte Fakten für KI-Agenten: Agenten speichern, abrufen und widerrufen Wissen über JSON oder MCP, auch als Cursor-Plugin. TypeScript, Node.js. Auf npm als @quarkos/cairn (Version 0.5.0). <link href="{LINKS["cairn"]}"><u>github.com/QuarkOS/Cairn</u></link>',
+            "Java-Minecraft-Mod auf CurseForge. Listet jeden Villager-Trade und rollt neu, bis ein gewähltes Angebot günstig genug ist. 3.618 CurseForge-Downloads (Stand 18. Dez. 2026).",
             s["body"],
         ),
-        Paragraph("Pi-Fusion (Open Source)", s["projTitle"]),
+        Paragraph("Pixie", s["projTitle"]),
         Paragraph(
-            f'Lässt mehrere KI-Modelle gemeinsam über eine Aufgabe beraten, als Erweiterung für den Pi Coding Agent. TypeScript, Node.js. Auf npm als @quarkos/pi-fusion (Version 1.0.12). <link href="{LINKS["pifusion"]}"><u>github.com/QuarkOS/Pi-Fusion</u></link>',
+            f'Pixel-Art-Modell, von Grund auf selbst trainiert. Live-Demo unter <link href="{LINKS["pixie"]}"><u>pixelart.emilioschwaiger.com</u></link>.',
             s["body"],
         ),
-        Paragraph("QStack", s["projTitle"]),
+        Paragraph("Spring AI (Open-Source-Beitrag)", s["projTitle"]),
         Paragraph(
-            "Verifikation auf echten Ubuntu-, Fedora- und Windows-VMs — prüft Änderungen über Compile-Checks hinaus.",
-            s["body"],
-        ),
-        Paragraph("Homelab", s["projTitle"]),
-        Paragraph(
-            f'Selbst gehostet auf Proxmox (LXC) hinter Cloudflare Tunnel und Access: <link href="{LINKS["portfolio"]}"><u>Portfolio</u></link>, Factorio-Blueprint-Galerie, Datei-Upload mit Google-Login und Wegwerf-VMs zum Testen.',
+            "Beitrag zu einer Unified Finish-Reason-Klassifizierung, die modell- und anbieterübergreifend gleich funktioniert. Übernommen und in Spring AI 2.1.0 veröffentlicht.",
             s["body"],
         ),
         Paragraph("BILDUNG", s["h2"]),
@@ -417,14 +279,8 @@ def build_de(path: Path, s):
         Spacer(1, 4),
         Table(
             [
-                [
-                    Paragraph("HTL SAALFELDEN", s["jobTitle"]),
-                    Paragraph("Salzburg, AT", s["date"]),
-                ],
-                [
-                    Paragraph("Informatik (Matura voraussichtlich 2027)", s["jobMeta"]),
-                    Paragraph("2022–2027", s["date"]),
-                ],
+                [Paragraph("HTL SAALFELDEN", s["jobTitle"]), Paragraph("Salzburg, AT", s["date"])],
+                [Paragraph("Informatik (Matura voraussichtlich 2027)", s["jobMeta"]), Paragraph("2022–2027", s["date"])],
             ],
             colWidths=[130 * mm, 40 * mm],
         ),
@@ -433,26 +289,15 @@ def build_de(path: Path, s):
             "Schwerpunkte: Programmierung, Data Science &amp; Artificial Intelligence, Datenbanken und Netzwerksysteme",
             s["body"],
         ),
+        Paragraph("Derzeit Diplomprojekt für die Kindersachenbörse Goldegg.", s["body"]),
         Paragraph("ZERTIFIKATE &amp; SKILLS", s["h2"]),
         rule(),
         Spacer(1, 6),
         skill_row(s, "Zertifikate:", "Introduction To Java – Hyperskill / JetBrains Academy"),
-        skill_row(s, "Programmieren:", "TypeScript, JavaScript, Python, Java, C#, C, GLSL"),
-        skill_row(
-            s,
-            "Web &amp; Daten:",
-            "Node.js, Next.js, React, Auth.js (Google OAuth), SQLite, Drizzle, Microsoft SQL Server, Excel-Automatisierung",
-        ),
-        skill_row(
-            s,
-            "Testen &amp; Tools:",
-            "Vitest, Playwright, Git, GitHub, npm, Docker, MCP, KI-Coding-Agenten (Cursor)",
-        ),
-        skill_row(
-            s,
-            "Infrastruktur:",
-            "Linux (Fedora, Debian), Proxmox VE / LXC, Cloudflare Tunnel and Access, systemd, UniFi",
-        ),
+        skill_row(s, "Programmieren:", "TypeScript, JavaScript, Python, Java"),
+        skill_row(s, "Web &amp; Daten:", "Node.js, Next.js, React, SQLite, Microsoft SQL Server"),
+        skill_row(s, "Testen &amp; Tools:", "Git, GitHub, Docker, Vitest, Playwright, MCP, KI-Coding-Agenten (Cursor)"),
+        skill_row(s, "Infrastruktur:", "Linux, Proxmox VE / LXC, Cloudflare Tunnel"),
         skill_row(s, "Sprachen:", "Deutsch (Muttersprache), Englisch (Fließend)"),
     ]
     doc.build(story)

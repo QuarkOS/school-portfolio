@@ -8,7 +8,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "pack": "npm run build && mkdir -p artifacts && sh -c 'cd dist && tar -czf ../artifacts/school-portfolio-dist.tar.gz *'"
+    "check": "node scripts/check-dist.mjs",
+    "pack": "npm run build && npm run check && mkdir -p artifacts && sh -c 'cd dist && tar -czf ../artifacts/school-portfolio-dist.tar.gz *'"
   },
   "engines": {
     "node": ">=22"

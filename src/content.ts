@@ -1,24 +1,21 @@
 /**
  * All visitor-facing copy and links live here.
- * Edit this file (then `npm run build`) instead of hunting through components.
- *
- * EN is the default. DE is the language-toggle locale, matching emilioschwaiger.com.
- * Download counts are a snapshot — update `villagerDownloads` when CurseForge moves.
+ * German-only HTL portfolio (no EN/DE toggle).
  */
 
 export const site = {
   url: "https://schoolportfolio.emilioschwaiger.com",
   liveUrl: "https://emilioschwaiger.com",
-  title: "Emilio Schwaiger",
-  description: {
-    en: "Emilio Schwaiger, software engineer. Multi-agent AI workflows. Summer 2027 internships / new-grad screens, Europe/Vienna.",
-    de: "Emilio Schwaiger, Softwareentwickler. Multi-Agent-KI-Workflows. Sommer 2027 Praktikum / Berufseinstieg, Europa/Wien.",
-  },
+  title: "Emilio Schwaiger — Portfolio",
+  description:
+    "Emilio Schwaiger, Softwareentwickler aus Großarl. HTL Saalfelden Informatik, Multi-Agent-KI-Workflows mit Cursor und Grok Bot.",
 } as const;
 
 export const person = {
   name: "Emilio Schwaiger",
+  role: "Build & Bot Ambassador · SpaceXSI Community",
   email: "schwaiger.emilio@gmail.com",
+  location: "Großarl, Österreich",
   githubUser: "QuarkOS",
   githubUrl: "https://github.com/QuarkOS",
   githubId: 111038444,
@@ -27,233 +24,266 @@ export const person = {
   linkedinUrl: "https://www.linkedin.com/in/emilio-schwaiger-429948328/",
   npmUrl: "https://www.npmjs.com/~quarkos",
   amariUrl: "https://www.amari.at/",
-  avatarAlt: "GitHub and X avatar: a silver tabby cat with its tongue out.",
+  avatarAlt:
+    "GitHub-Avatar: silberner Tigerkater mit rausgestreckter Zunge.",
 } as const;
 
-/** CurseForge snapshot used on the live homepage at port time. */
-export const villagerDownloads = 1433;
+/** CurseForge snapshot from the 18 Dec 2026 Lebenslauf. */
+export const villagerDownloads = 3618;
 
 export const links = {
   villagerReroller: "https://www.curseforge.com/minecraft/mc-mods/reroll-helper",
-  writing: {
-    "how-i-actually-use-ai-pt-1":
-      "https://x.com/EmilioSchwaiger/status/2105918007419564045",
-    "grok-bot-setup-after-1-month":
-      "https://x.com/EmilioSchwaiger/status/2104310932671451636",
-    "2-week-experience-with-grok-bot":
-      "https://x.com/EmilioSchwaiger/status/2094566892207747487",
-  },
-  cv: {
-    en: { href: "/cv.pdf", download: "Emilio-Schwaiger-CV.pdf" },
-    de: { href: "/lebenslauf.pdf", download: "Emilio-Schwaiger-Lebenslauf.pdf" },
+  villagerRerollerGithub: "https://github.com/QuarkOS/trade-cycling-automator",
+  pixie: "https://pixelart.emilioschwaiger.com",
+  pixieGithub: "https://github.com/QuarkOS/pixie",
+  springAiPr: "https://github.com/spring-projects/spring-ai/pull/5190",
+  lebenslauf: {
+    href: "/lebenslauf.pdf",
+    download: "Emilio-Schwaiger-Lebenslauf.pdf",
   },
 } as const;
 
-export function formatDownloads(n: number, locale: "en" | "de"): string {
-  const formatted = n.toLocaleString(locale === "de" ? "de-DE" : "en-US");
-  return locale === "de" ? `${formatted} Downloads` : `${formatted} downloads`;
-}
+export const nav = {
+  skipToContent: "Weiter zum Inhalt",
+  primary: "Hauptnavigation",
+  sections: "Abschnitte",
+  mobile: "Mobile Navigation",
+  menu: "Navigationsmenü öffnen",
+  close: "Navigationsmenü schließen",
+  backToTop: "Nach oben",
+  theme: "Darstellung",
+  themeLight: "Hell",
+  themeDark: "Dunkel",
+  downloadCv: "Lebenslauf herunterladen",
+  downloadCvShort: "Lebenslauf",
+  opensInNewTab: "öffnet in einem neuen Tab",
+  home: "Start",
+} as const;
+
+export const sections = [
+  { id: "ueber-mich", href: "/#ueber-mich", label: "Über mich" },
+  { id: "ausbildung", href: "/#ausbildung", label: "Ausbildung" },
+  { id: "projekte", href: "/#projekte", label: "Projekte" },
+  { id: "zertifikate", href: "/#zertifikate", label: "Zertifikate" },
+  { id: "ziele", href: "/#ziele", label: "Ziele" },
+  { id: "kontakt", href: "/#kontakt", label: "Kontakt" },
+] as const;
+
+export type SectionId = (typeof sections)[number]["id"];
 
 export const copy = {
-  en: {
-    skipToWork: "Skip to work",
-    nav: {
-      language: "Language",
-      theme: "Theme",
-      themeLight: "Light",
-      themeDark: "Dark",
-      downloadCv: "Download CV",
+  identity: {
+    role: person.role,
+    roleBefore: "Zuvor Praktikum bei",
+    amari: "Amari Austria",
+  },
+  hero: {
+    line1: "Ich shippe Projekte aus Österreich, gebaut mit",
+    cursor: "Cursor",
+    and: "und",
+    grok: "Grok Bot",
+    thing:
+      "Mein Ding ist KI, genauer das Setup rund um ein Modell: die Agents, Skills und Checks, die dasselbe Modell bessere Arbeit abliefern lassen.",
+  },
+  about: {
+    kicker: "Über mich",
+    heading: "Softwareentwickler aus Großarl",
+    paragraphs: [
+      "Ich komme aus Großarl und lerne Informatik an der HTL Saalfelden (5AHIF). Die meiste Zeit baue ich Software mit Cursor und Grok Bot — nicht das Modell selbst, sondern das Setup drumherum: Agents, Skills, Checks, damit dieselbe KI Arbeit abliefert, die ich mergen kann.",
+      "Mich interessiert, was sich auf einem echten Rechner prüfen lässt. Deshalb habe ich Pixie, ein kleines Pixel-Art-Modell, selbst trainiert, eine Minecraft-Mod auf CurseForge veröffentlicht und in Spring AI einen Patch gelandet, der Finish-Reasons über Anbieter hinweg gleich macht. Parallel läuft das Diplomprojekt für die Kindersachenbörse Goldegg.",
+    ],
+  },
+  education: {
+    kicker: "Ausbildung",
+    school: {
+      name: "HTL Saalfelden",
+      place: "Salzburg",
+      track: "5AHIF Informatik",
+      dates: "2022–2027",
+      matura: "Matura voraussichtlich Mai/Juni 2027",
+      focusLabel: "Schwerpunkte",
+      focus:
+        "Programmierung, Data Science & Artificial Intelligence, Datenbanken und Netzwerksysteme.",
+      diplomaLabel: "Diplomprojekt",
+      diploma: "Kindersachenbörse Goldegg (laufend).",
     },
-    identity: {
-      roleBefore: "Previously",
-      amari: "Amari Austria",
-    },
-    hero: {
-      line1: "I ship projects from Austria, built with",
-      and: "and",
-      thing: "My thing is AI, specifically the setup around a model: the agents, skills and checks that make the same model ship better work.",
-    },
-    work: {
-      kicker: "Work",
+    internships: {
+      heading: "Sommerpraktika — Amari Austria GmbH",
+      company: "Aluminiumhersteller",
+      intro: "Zwei jeweils vierwöchige Sommerpraktika.",
       items: [
         {
-          name: "Villager Reroller",
-          dates: "2026",
-          href: links.villagerReroller,
-          metric: formatDownloads(villagerDownloads, "en"),
-          description:
-            "Java Minecraft mod that lists villager trades and rerolls the job site until a chosen offer is cheap enough.",
+          when: "Sommer 2025",
+          body: "Lagersystem für automatische Lagerzuweisung und Verwaltung; allgemeine IT-Support-Aufgaben, Mitarbeiterlisten- und Lizenzverwaltung.",
         },
         {
-          name: "Capes",
-          dates: "2026",
-          status: "in development",
-          description:
-            "Custom capes visible to other mod users, in 2D, animated, wavy and 3D styles. Fabric and Forge.",
-        },
-        {
-          name: "Cosmetics",
-          dates: "2026",
-          status: "in development",
-          description:
-            "3D wearables like wings, plus an animated chick pet that sits on your head or shoulder and reacts to in-game events. Fabric and Forge.",
-        },
-        {
-          name: "Amari Austria",
-          dates: "2025–2026",
-          href: person.amariUrl,
-          description:
-            "Warehouse system and IT support (2025), Excel/finance automation with Python (2026).",
+          when: "Sommer 2026",
+          body: "Excel-Automatisierung und Finanzprozesse sowie Automatisierung weiterer interner Abläufe mit Python und Datenbankabfragen.",
         },
       ],
     },
-    writing: {
-      kicker: "Writing",
-      items: [
-        {
-          slug: "how-i-actually-use-ai-pt-1",
-          title: "How I Actually Use AI to Build Software (Pt. 1)",
-          dates: "Oct 2026",
-          href: links.writing["how-i-actually-use-ai-pt-1"],
-          description:
-            "My setup from idea to shipped code, and why your AI needs a verification layer.",
-        },
-        {
-          slug: "grok-bot-setup-after-1-month",
-          title:
-            "My Grok Bot setup after 1 month (and how I stopped burning usage)",
-          dates: "Sep 2026",
-          href: links.writing["grok-bot-setup-after-1-month"],
-          description:
-            "Delegating to cloud agents, and throwaway verification VMs on my homelab.",
-        },
-        {
-          slug: "2-week-experience-with-grok-bot",
-          title: "My 2-Week Experience with Grok Bot",
-          dates: "Aug 2026",
-          href: links.writing["2-week-experience-with-grok-bot"],
-          description:
-            "Running 10 bots at once, burning through usage, and what pstack changed.",
-        },
-      ],
-    },
-    currently: {
-      kicker: "Currently",
-      locationLabel: "location",
-      location: "Großarl, Austria",
-      nowLabel: "now",
-      now: "Getting a SpaceXSI event ready, Matura prep, and my Diplomprojekt for Kindersachenbörse Goldegg",
-    },
-    reach: {
-      heading: "After HTL? Let's talk.",
-      body: "I finish my Matura in 2027, then do my Zivildienst. After that I'm looking for my first full-time role in AI and agent tooling. Internships and part-time work before then are welcome too.",
-    },
-    notFound: {
-      title: "That page is not here.",
-      back: "Back to Emilio Schwaiger.",
-      home: "Home",
+    community: {
+      heading: "Community",
+      role: "Build & Bot Ambassador · SpaceXSI Community, Salzburg",
+      dates: "10/26 – heute",
+      body: "Organisation von Tech-Events und Aufbau der lokalen Community in Salzburg. SpaceXSI ist Community-Arbeit, kein Arbeitgeber.",
     },
   },
-  de: {
-    skipToWork: "Weiter zur Arbeit",
-    nav: {
-      language: "Sprache",
-      theme: "Darstellung",
-      themeLight: "Hell",
-      themeDark: "Dunkel",
-      downloadCv: "Lebenslauf herunterladen",
+  projects: {
+    kicker: "Projekte",
+    privateSource: "Quellcode nicht öffentlich (Firmen-/Privatprojekt)",
+    labels: {
+      problem: "Problem",
+      role: "Mein Anteil",
+      tech: "Technologien",
+      learned: "Was ich gelernt habe",
+      link: "Repository / Link",
     },
-    identity: {
-      roleBefore: "Zuvor",
-      amari: "Amari Austria",
-    },
-    hero: {
-      line1: "Ich shippe Projekte aus Österreich, gebaut mit",
-      and: "und",
-      thing: "Mein Ding ist KI, genauer das Setup rund um ein Modell: die Agents, Skills und Checks, die dasselbe Modell bessere Arbeit abliefern lassen.",
-    },
-    work: {
-      kicker: "Arbeit",
-      items: [
-        {
-          name: "Villager Reroller",
-          dates: "2026",
-          href: links.villagerReroller,
-          metric: formatDownloads(villagerDownloads, "de"),
-          description:
-            "Java-Minecraft-Mod, die Villager-Trades listet und den Arbeitsplatz neu setzt, bis ein gewähltes Angebot günstig genug ist.",
+    items: [
+      {
+        slug: "quarks-reroll",
+        name: "Quark's Reroll",
+        dates: "2026",
+        metric: "3.618 Downloads",
+        image: {
+          src: "/images/projects/reroll.jpg",
+          alt: "Icon der Minecraft-Mod Quark's Reroll von CurseForge.",
         },
-        {
-          name: "Capes",
-          dates: "2026",
-          status: "in Entwicklung",
-          description:
-            "Eigene Capes, sichtbar für andere Mod-Nutzer, in 2D, animiert, wellig und 3D. Fabric und Forge.",
+        problem:
+          "Villager-Trades von Hand neu zu würfeln dauert. Man will einen bestimmten Trade unter einem Preis — und klickt sonst den Arbeitsplatz immer wieder weg.",
+        role: "Die Mod von der Trade-Liste über den Reroll bis zum CurseForge-Release. Client-seitig für Fabric, Forge und NeoForge, inkl. Trade-Browser und Preisdeckel.",
+        learned:
+          "Eine Client-Mod über mehrere Loader und Minecraft-Versionen zu schiffen. Jede Release-Datei gilt nur für eine Version; UI muss in den Vanilla-Trade-Screen, nicht daneben.",
+        tags: ["Java", "Fabric", "Forge", "NeoForge"],
+        links: [
+          { label: "CurseForge", href: links.villagerReroller },
+          { label: "GitHub", href: links.villagerRerollerGithub },
+        ],
+      },
+      {
+        slug: "pixie",
+        name: "Pixie",
+        dates: "2026",
+        metric: "Live-Demo",
+        image: {
+          src: "/images/projects/pixie.png",
+          alt: "Pixie Sprite-Chat: Prompt eingeben, vier 16×16-Sprites zur Auswahl.",
         },
-        {
-          name: "Cosmetics",
-          dates: "2026",
-          status: "in Entwicklung",
-          description:
-            "3D-Wearables wie Flügel, plus ein animiertes Küken-Pet, das auf dem Kopf oder der Schulter sitzt und auf Spielereignisse reagiert. Fabric und Forge.",
+        problem:
+          "Pixel-Art-Sprites für Spiele von Hand zu zeichnen ist langsam. Fertige Bildmodelle malen Fotos, keine sauberen 16×16-Palette-Sprites.",
+        role: "Architektur, Training und Datenpipeline für zwei 66-Millionen-Parameter-Modelle (16×16 und 32×32) von Grund auf, plus die Chat-App mit Voting unter pixelart.emilioschwaiger.com.",
+        learned:
+          "Kleine autoregressive Modelle auf Palette-Indizes, Holdouts ernst zu nehmen, und dass Rohsamples ohne Ranker unbrauchbar sind — die Chat-App zieht deshalb mehrere Kandidaten und lässt wählen.",
+        tags: ["Python", "PyTorch", "CLIP", "Hugging Face"],
+        links: [
+          { label: "Live-Demo", href: links.pixie },
+          { label: "GitHub", href: links.pixieGithub },
+        ],
+      },
+      {
+        slug: "spring-ai",
+        name: "Spring AI",
+        dates: "2026",
+        metric: "Open-Source-Beitrag",
+        image: {
+          src: "/images/projects/spring-ai.png",
+          alt: "GitHub-Pull-Request #5190 in spring-projects/spring-ai, gemerged.",
         },
-        {
-          name: "Amari Austria",
-          dates: "2025–2026",
-          href: person.amariUrl,
-          description:
-            "Lagersystem und IT-Support (2025), Excel-/Finanzautomatisierung mit Python (2026).",
+        problem:
+          "Jeder Anbieter nennt den Grund, warum ein Modell stoppt, anders: stop, end_turn, STOP, content_filter, refusal. Anwendungen mussten das selbst mappen.",
+        role: "FinishReasonCategory — eine einheitliche Klassifizierung über Anbieter. Pull Request #5190, übernommen und in Spring AI 2.1.0 veröffentlicht.",
+        learned:
+          "Wie ein großes Open-Source-Projekt reviewed, rebased und in ein Release kommt. Maintainer haben den Patch noch in die Chat-Models selbst gezogen; mein categorize(String) bleibt der Fallback.",
+        tags: ["Java", "Spring AI"],
+        links: [{ label: "Pull Request #5190", href: links.springAiPr }],
+      },
+      {
+        slug: "amari",
+        name: "Amari Lagersystem / Automatisierung",
+        dates: "2025–2026",
+        metric: "Firmenprojekt",
+        image: {
+          src: "/images/projects/amari.jpg",
+          alt: "Produktionshalle von Amari Austria, Aluminiumhersteller.",
         },
-      ],
-    },
-    writing: {
-      kicker: "Schreiben",
-      items: [
-        {
-          slug: "how-i-actually-use-ai-pt-1",
-          title: "How I Actually Use AI to Build Software (Pt. 1)",
-          dates: "Oct 2026",
-          href: links.writing["how-i-actually-use-ai-pt-1"],
-          description:
-            "Mein Setup von der Idee bis zum fertigen Code, und warum deine KI eine Verifikationsschicht braucht.",
-        },
-        {
-          slug: "grok-bot-setup-after-1-month",
-          title:
-            "My Grok Bot setup after 1 month (and how I stopped burning usage)",
-          dates: "Sep 2026",
-          href: links.writing["grok-bot-setup-after-1-month"],
-          description:
-            "Arbeit an Cloud-Agents abgeben, und Wegwerf-VMs zur Verifikation in meinem Homelab.",
-        },
-        {
-          slug: "2-week-experience-with-grok-bot",
-          title: "My 2-Week Experience with Grok Bot",
-          dates: "Aug 2026",
-          href: links.writing["2-week-experience-with-grok-bot"],
-          description:
-            "Zehn Bots gleichzeitig, verbrauchte Usage, und was pstack geändert hat.",
-        },
-      ],
-    },
-    currently: {
-      kicker: "Aktuell",
-      locationLabel: "Ort",
-      location: "Großarl, Österreich",
-      nowLabel: "jetzt",
-      now: "Ein SpaceXSI-Event vorbereiten, Matura-Vorbereitung und mein Diplomprojekt für die Kindersachenbörse Goldegg",
-    },
-    reach: {
-      heading: "Nach der HTL? Lass uns reden.",
-      body: "Ich mache 2027 meine Matura, danach meinen Zivildienst. Danach suche ich meine erste Vollzeitstelle im Bereich KI und Agent-Tooling. Praktika und Teilzeit davor sind auch willkommen.",
-    },
-    notFound: {
-      title: "Diese Seite gibt es nicht.",
-      back: "Zurück zu Emilio Schwaiger.",
-      home: "Start",
-    },
+        problem:
+          "Lagerplätze wurden von Hand zugewiesen. Im zweiten Sommer hingen Finanz- und Excel-Abläufe an wiederkehrender Handarbeit.",
+        role: "Sommer 2025: Lagersystem für automatische Zuweisung und Verwaltung, plus IT-Support, Mitarbeiterlisten und Lizenzen. Sommer 2026: Excel- und Finanzautomatisierung und weitere interne Abläufe mit Python und Datenbankabfragen.",
+        learned:
+          "Zuerst den Ablauf verstehen, dann automatisieren. Mitarbeiterlisten und Lizenzen sind kein Nebenschauplatz — wenn die Tabelle falsch ist, bleibt der Rest stehen.",
+        tags: ["Python", "Excel", "Microsoft SQL Server"],
+        links: [{ label: "Amari Austria", href: person.amariUrl }],
+        privateSource: true,
+      },
+    ],
+  },
+  certificates: {
+    kicker: "Zertifikate & Badges",
+    items: [
+      {
+        name: "Introduction To Java",
+        issuer: "Hyperskill / JetBrains Academy",
+      },
+    ],
+    skillsHeading: "Tech-Stack",
+    skills: [
+      { label: "Programmieren", body: "TypeScript, JavaScript, Python, Java" },
+      {
+        label: "Web & Daten",
+        body: "Node.js, Next.js, React, Astro, SQLite, Microsoft SQL Server",
+      },
+      {
+        label: "Tools",
+        body: "Git, GitHub, Docker, Vitest, Playwright, MCP, Cursor",
+      },
+      {
+        label: "Infrastruktur",
+        body: "Linux, Proxmox VE / LXC, Cloudflare Tunnel",
+      },
+      {
+        label: "Sprachen",
+        body: "Deutsch Muttersprache, Englisch Fließend",
+      },
+    ],
+  },
+  goals: {
+    kicker: "Ziele & Visionen",
+    heading: "Was als Nächstes kommt",
+    paragraphs: [
+      "Mich treibt an, Dinge zu bauen, die man anfassen kann: Agents, die auf einem Homelab geprüft werden, Modelle, die Sprites malen, Mods, die andere spielen. Nicht Folien, sondern Repos, Downloads, gemergte Patches.",
+      "Nach der Matura im Mai/Juni 2027 suche ich ein Sommerpraktikum 2027 in der Softwareentwicklung. Danach kommt der Zivildienst, und dann eine Stelle, in der ich praktische KI-Agenten-Tools und ML-Systeme baue.",
+      "Parallel will ich die Tech-Community in Salzburg über die SpaceXSI Community weiter aufbauen — Events, zu denen Leute wirklich kommen, nicht nur eine Gruppenchat-Leiche.",
+    ],
+  },
+  contact: {
+    kicker: "Kontakt",
+    heading: "Schreib mir.",
+    body: "E-Mail ist der kürzeste Weg. Lebenslauf liegt als PDF bereit.",
+  },
+  impressum: {
+    kicker: "Impressum",
+    heading: "Impressum",
+    law: "Angaben gemäß § 25 Abs. 5 Mediengesetz",
+    nameLabel: "Name",
+    name: person.name,
+    placeLabel: "Wohnort",
+    place: person.location,
+    emailLabel: "E-Mail",
+    email: person.email,
+    note: "Diese Website ist ein rein persönliches, nicht-kommerzielles Portfolio für die HTL-Abgabe. Es gibt kein Unternehmen, keinen Webshop und keine Werbung.",
+    privacyHeading: "Datenschutz",
+    privacy:
+      "Keine Tracker, keine Cookies, keine Analyse-Skripte. Schriftarten sind lokal unter /fonts gehostet — es gibt keine Anfrage an Google Fonts oder andere Font-CDNs.",
+  },
+  footer: {
+    impressum: "Impressum",
+    privacy: "Keine Tracker, keine Cookies.",
+  },
+  notFound: {
+    title: "Diese Seite gibt es nicht.",
+    back: "Zurück zu Emilio Schwaiger.",
+    home: "Start",
   },
 } as const;
 
-export type WorkItem = (typeof copy.en.work.items)[number];
-export type WritingItem = (typeof copy.en.writing.items)[number];
+export type ProjectItem = (typeof copy.projects.items)[number];

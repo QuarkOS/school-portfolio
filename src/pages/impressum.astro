@@ -1,0 +1,53 @@
+---
+import { copy, person, site } from "../content";
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+
+const mailto = `mailto:${person.email}`;
+---
+
+<Layout
+  title={`Impressum · ${person.name}`}
+  description="Impressum gemäß § 25 Abs. 5 Mediengesetz. Emilio Schwaiger, Großarl, Österreich."
+>
+  <SiteHeader current="impressum" />
+  <main class="flex-1 bg-background">
+    <div class="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
+      <p class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
+        {copy.impressum.kicker}
+      </p>
+      <h1 class="mt-3 font-display text-3xl font-medium tracking-tight">{copy.impressum.heading}</h1>
+      <p class="mt-4 text-sm text-muted-foreground">{copy.impressum.law}</p>
+      <dl class="mt-6 space-y-2 rounded-[var(--radius)] bg-muted px-4 py-4 font-mono text-sm leading-relaxed">
+        <div class="flex gap-3">
+          <dt class="w-24 shrink-0 text-muted-foreground">{copy.impressum.nameLabel}</dt>
+          <dd class="min-w-0 break-words">{copy.impressum.name}</dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="w-24 shrink-0 text-muted-foreground">{copy.impressum.placeLabel}</dt>
+          <dd class="min-w-0 break-words">{copy.impressum.place}</dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="w-24 shrink-0 text-muted-foreground">{copy.impressum.emailLabel}</dt>
+          <dd class="min-w-0 break-words">
+            <a href={mailto} class="underline decoration-hair underline-offset-4 hover:decoration-foreground">
+              {copy.impressum.email}
+            </a>
+          </dd>
+        </div>
+      </dl>
+      <p class="mt-6 max-w-prose text-sm leading-relaxed text-muted-foreground">{copy.impressum.note}</p>
+      <h2 class="mt-8 font-display text-xl font-medium tracking-tight">{copy.impressum.privacyHeading}</h2>
+      <p class="mt-3 max-w-prose text-sm leading-relaxed text-muted-foreground">{copy.impressum.privacy}</p>
+      <p class="mt-10">
+        <a href="/" class="text-sm underline underline-offset-4">{site.title.replace(" — Portfolio", "")} → Start</a>
+      </p>
+    </div>
+  </main>
+  <footer class="border-t border-hair/60">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6">
+      <p class="font-mono text-xs text-muted-foreground">{person.name} · {person.location}</p>
+      <p class="font-mono text-xs text-muted-foreground">{copy.footer.privacy}</p>
+    </div>
+  </footer>
+</Layout>
