@@ -1,18 +1,12 @@
 # Artifacts
 
-Screenshots of this static port next to https://emilioschwaiger.com (same viewport, light/dark, EN/DE).
+Screenshots of the German HTL portfolio (same visual system as emilioschwaiger.com).
 
 | File | What |
 | --- | --- |
-| `live-desktop-light.png` | Live site, 1280px, light |
-| `live-mobile-light.png` | Live site, 390px, light |
-| `live-desktop-dark.png` | Live site, 1280px, dark |
-| `port-desktop-light.png` | This port, 1280px, light |
-| `port-mobile-light.png` | This port, 390px, light |
-| `port-desktop-dark.png` | This port, 1280px, dark |
-| `port-mobile-dark.png` | This port, 390px, dark |
-| `port-desktop-de.png` | This port, German locale |
-| `port-404.png` | This port, 404 page |
-| `comparison-desktop-light.png` | Live vs port, desktop |
-| `comparison-mobile-light.png` | Live vs port, mobile |
+| `htl-desktop-final-1280.png` | Homepage after Projekte-first + Spring AI rewrite, 1280×800 |
+| `htl-desktop-1to1-1280.png` | Typography-only homepage, 1280×800 |
+| `htl-desktop-compact-1280.png` | Compact homepage, 1280×800 |
+| `htl-mobile-compact-390.png` | Compact homepage, 390×844 |
+| `htl-impressum-1280.png` | Impressum page, desktop |
 | `school-portfolio-dist.tar.gz` | `dist/` contents, `index.html` at archive root |
