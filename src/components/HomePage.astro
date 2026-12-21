@@ -82,28 +82,6 @@ function titleParts(name: string) {
         </div>
       </section>
 
-      <section id="ausbildung" aria-labelledby="ausbildung-heading" class="mt-16 scroll-mt-20">
-        <h2
-          id="ausbildung-heading"
-          class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
-        >
-          {copy.education.kicker}
-        </h2>
-        <ul class="mt-4 border-t border-hair">
-          {
-            copy.education.items.map((item) => (
-              <li class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-hair py-3">
-                <div class="min-w-0">
-                  <p class="font-medium">{item.name}</p>
-                  <p class="mt-0.5 text-sm leading-snug text-muted-foreground">{item.body}</p>
-                </div>
-                <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">{item.dates}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
       <section id="projekte" aria-labelledby="projekte-heading" class="mt-16 scroll-mt-20">
         <h2
           id="projekte-heading"
@@ -195,6 +173,28 @@ function titleParts(name: string) {
         </ul>
       </section>
 
+      <section id="ausbildung" aria-labelledby="ausbildung-heading" class="mt-16 scroll-mt-20">
+        <h2
+          id="ausbildung-heading"
+          class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
+        >
+          {copy.education.kicker}
+        </h2>
+        <ul class="mt-4 border-t border-hair">
+          {
+            copy.education.items.map((item) => (
+              <li class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-hair py-3">
+                <div class="min-w-0">
+                  <p class="font-medium">{item.name}</p>
+                  <p class="mt-0.5 text-sm leading-snug text-muted-foreground">{item.body}</p>
+                </div>
+                <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">{item.dates}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
       <section id="zertifikate" aria-labelledby="zertifikate-heading" class="mt-14 scroll-mt-20">
         <h2
           id="zertifikate-heading"
@@ -274,7 +274,7 @@ function titleParts(name: string) {
 
 <script is:inline>
   (function () {
-    var ids = ["ueber-mich", "ausbildung", "projekte", "zertifikate", "ziele", "kontakt"];
+    var ids = ["ueber-mich", "projekte", "ausbildung", "zertifikate", "ziele", "kontakt"];
     var links = Array.prototype.slice.call(document.querySelectorAll("[data-nav-section]"));
     if (!("IntersectionObserver" in window) || links.length === 0) return;
 
