@@ -1,5 +1,9 @@
 /* Live homepage utilities that the dumped stylesheet does not cover, plus HTL extras. */
 
+.max-w-5xl {
+  max-width: 64rem;
+}
+
 .z-40 {
   z-index: 40;
 }
@@ -246,6 +250,30 @@
   }
   .lg\:inline {
     display: inline;
+  }
+}
+
+/*
+ * Live site (emilioschwaiger.com) uses mx-auto max-w-5xl + lg:flex + SectionRail.
+ * That centers the 64rem shell, but the reading column sits to the right of the
+ * rail and looks left-shifted in the viewport. From the xl breakpoint (80rem /
+ * 1280px), pin the rail in the left 1fr and keep max-w-3xl truly centered.
+ */
+@media (min-width: 80rem) {
+  .page-shell {
+    display: grid;
+    max-width: none;
+    grid-template-columns: 1fr minmax(0, 48rem) 1fr;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  .page-shell > aside {
+    justify-self: end;
+  }
+  .page-shell > [data-main-column] {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 48rem;
   }
 }
 

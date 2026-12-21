@@ -177,7 +177,7 @@ export const copy = {
       "Keine Tracker, keine Cookies, keine Analyse-Skripte. Schriftarten sind lokal unter /fonts gehostet — es gibt keine Anfrage an Google Fonts oder andere Font-CDNs.",
   },
   footer: {
-    line: "Emilio Schwaiger · Großarl, Österreich · Impressum · Keine Tracker",
+    line: "Emilio Schwaiger · Großarl, Österreich · Impressum",
     impressum: "Impressum",
   },
   notFound: {
