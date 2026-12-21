@@ -32,9 +32,21 @@ import { nav, sections } from "../content";
     var links = Array.prototype.slice.call(document.querySelectorAll("[data-nav-section]"));
     if (links.length === 0) return;
 
-    var LINE = 0.28;
-    var BOTTOM_PX = 16;
+    var ANCHOR_MAX = 310;
+    var ANCHOR_RATIO = 0.4;
+    var BOTTOM_SNAP = 8;
+    var MIN_BAND = 60;
+    var SCROLL_RELEASE_PX = 4;
+
     var current = null;
+    var pinnedId = null;
+    var navigating = false;
+    var navStartY = 0;
+    var navLastY = 0;
+    var navTargetY = 0;
+    var settledY = 0;
+    var settleTimer = null;
+    var maxNavTimer = null;
 
     function setCurrent(id) {
       if (id === current) return;
@@ -47,57 +59,247 @@ import { nav, sections } from "../content";
       });
     }
 
-    function sectionTops(scrollY) {
-      return ids.map(function (id) {
-        var el = document.getElementById(id);
-        return el ? el.getBoundingClientRect().top + scrollY : Infinity;
-      });
-    }
-
-    function pick() {
+    function getMetrics() {
       var scrollY = window.scrollY;
       var vh = window.innerHeight;
       var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
       var maxScroll = Math.max(0, docH - vh);
+      var tops = ids.map(function (id) {
+        var el = document.getElementById(id);
+        return el ? el.getBoundingClientRect().top + scrollY : Infinity;
+      });
+      return { scrollY: scrollY, vh: vh, maxScroll: maxScroll, tops: tops };
+    }
 
-      if (maxScroll === 0 || scrollY >= maxScroll - BOTTOM_PX) {
-        return ids[ids.length - 1];
+    // Natural reading-line thresholds for upper sections; when trailing sections
+    // cannot reach the reading line before maxScroll, proportionally compress
+    // only the trailing group into [raw[split], maxScroll - BOTTOM_SNAP].
+    function computeThresholds(m) {
+      var n = ids.length;
+      var endScroll = Math.max(0, m.maxScroll - BOTTOM_SNAP);
+      var anchorY = Math.min(ANCHOR_MAX, Math.round(m.vh * ANCHOR_RATIO));
+      var raw = new Array(n);
+      raw[0] = 0;
+      for (var i = 1; i < n; i++) {
+        raw[i] = Math.max(0, m.tops[i] - anchorY);
       }
 
-      var p = scrollY / maxScroll;
-      // Last ~25% of scroll: the trailing sections are short and never reach a
-      // top-of-viewport line. Walk Zertifikate → Ziele → Kontakt instead of
-      // sticking on Ausbildung until the bottom snap.
-      if (p >= 0.75) {
-        var local = (p - 0.75) / 0.25;
-        if (local >= 2 / 3) return "kontakt";
-        if (local >= 1 / 3) return "ziele";
-        return "zertifikate";
+      if (raw[n - 1] <= endScroll) {
+        return raw;
       }
 
-      var tops = sectionTops(scrollY);
-      var lineY = scrollY + vh * LINE;
+      var split = n - 2;
+      while (
+        split > 0 &&
+        (raw[split] >= endScroll || endScroll - raw[split] < (n - 1 - split) * MIN_BAND)
+      ) {
+        split--;
+      }
+
+      var out = raw.slice();
+      var startRaw = raw[split];
+      var spanRaw = raw[n - 1] - startRaw;
+      var spanScroll = endScroll - startRaw;
+      for (var j = split + 1; j < n - 1; j++) {
+        if (spanRaw > 0) {
+          out[j] = startRaw + ((raw[j] - startRaw) / spanRaw) * spanScroll;
+        } else {
+          out[j] = startRaw + ((j - split) / (n - 1 - split)) * spanScroll;
+        }
+      }
+      out[n - 1] = endScroll;
+      return out;
+    }
+
+    function pick() {
+      var m = getMetrics();
+      if (m.maxScroll <= 0) return ids[0];
+      if (m.scrollY >= m.maxScroll - BOTTOM_SNAP) return ids[ids.length - 1];
+
+      var thresholds = computeThresholds(m);
       var idx = 0;
-      for (var i = 0; i < tops.length; i++) {
-        if (tops[i] <= lineY) idx = i;
+      for (var i = 1; i < thresholds.length; i++) {
+        if (m.scrollY >= thresholds[i]) idx = i;
       }
       return ids[idx];
+    }
+
+    function targetScrollFor(id) {
+      var el = document.getElementById(id);
+      if (!el) return window.scrollY;
+      var smt = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+      var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      var maxScroll = Math.max(0, docH - window.innerHeight);
+      var y = el.getBoundingClientRect().top + window.scrollY - smt;
+      return Math.max(0, Math.min(maxScroll, y));
+    }
+
+    function clearNavTimers() {
+      if (settleTimer !== null) {
+        window.clearTimeout(settleTimer);
+        settleTimer = null;
+      }
+      if (maxNavTimer !== null) {
+        window.clearTimeout(maxNavTimer);
+        maxNavTimer = null;
+      }
+    }
+
+    function finishNavigation() {
+      clearNavTimers();
+      navigating = false;
+      settledY = window.scrollY;
+      if (pinnedId) setCurrent(pinnedId);
+    }
+
+    function clearPin() {
+      clearNavTimers();
+      navigating = false;
+      pinnedId = null;
+    }
+
+    function pinSection(id) {
+      clearNavTimers();
+      pinnedId = id;
+      navigating = true;
+      navStartY = window.scrollY;
+      navLastY = navStartY;
+      navTargetY = targetScrollFor(id);
+      setCurrent(id);
+
+      if (Math.abs(navTargetY - navStartY) <= 2) {
+        settleTimer = window.setTimeout(finishNavigation, 80);
+      } else {
+        settleTimer = window.setTimeout(finishNavigation, 350);
+        maxNavTimer = window.setTimeout(finishNavigation, 1500);
+      }
+    }
+
+    function hashSectionId() {
+      var h = window.location.hash.replace(/^#/, "");
+      return ids.indexOf(h) !== -1 ? h : null;
     }
 
     var ticking = false;
     function update() {
       ticking = false;
+      if (navigating) {
+        var y = window.scrollY;
+        if (Math.abs(navTargetY - navStartY) <= 2) {
+          if (Math.abs(y - navTargetY) > SCROLL_RELEASE_PX) {
+            clearPin();
+            setCurrent(pick());
+            return;
+          }
+        } else {
+          var dir = navTargetY > navStartY ? 1 : -1;
+          if ((y - navLastY) * dir < -24) {
+            clearPin();
+            setCurrent(pick());
+            return;
+          }
+        }
+        navLastY = y;
+        if (settleTimer !== null) window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(finishNavigation, 160);
+        if (pinnedId) setCurrent(pinnedId);
+        return;
+      }
+      if (pinnedId !== null) {
+        if (Math.abs(window.scrollY - settledY) > SCROLL_RELEASE_PX) {
+          clearPin();
+          setCurrent(pick());
+        } else {
+          setCurrent(pinnedId);
+        }
+        return;
+      }
       setCurrent(pick());
     }
+
     function onScroll() {
       if (ticking) return;
       ticking = true;
       window.requestAnimationFrame(update);
     }
 
+    links.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+        var id = link.getAttribute("data-nav-section");
+        if (id && ids.indexOf(id) !== -1) {
+          pinSection(id);
+        }
+      });
+    });
+
+    function onManualScrollInput() {
+      if (pinnedId === null) return;
+      clearPin();
+      onScroll();
+    }
+
+    window.addEventListener(
+      "wheel",
+      function (event) {
+        if (Math.abs(event.deltaY) >= 4) onManualScrollInput();
+      },
+      { passive: true },
+    );
+    window.addEventListener("touchmove", onManualScrollInput, { passive: true });
+    window.addEventListener("keydown", function (event) {
+      if (pinnedId === null) return;
+      var tag = event.target && event.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      var key = event.key;
+      if (
+        key === "ArrowDown" ||
+        key === "ArrowUp" ||
+        key === "PageDown" ||
+        key === "PageUp" ||
+        key === "Home" ||
+        key === "End" ||
+        key === " "
+      ) {
+        onManualScrollInput();
+      }
+    });
+
+    window.addEventListener("scrollend", function () {
+      if (navigating) finishNavigation();
+    });
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    window.addEventListener("hashchange", update);
-    update();
+    window.addEventListener("resize", function () {
+      if (pinnedId !== null && !navigating) {
+        settledY = window.scrollY;
+        return;
+      }
+      onScroll();
+    });
+    window.addEventListener("hashchange", function () {
+      var id = hashSectionId();
+      if (id) {
+        if (pinnedId !== id) pinSection(id);
+      } else {
+        clearPin();
+        update();
+      }
+    });
+
+    var initialHash = hashSectionId();
+    if (initialHash) {
+      pinSection(initialHash);
+    } else {
+      update();
+    }
   })();
 </script>
