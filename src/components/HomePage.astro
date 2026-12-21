@@ -17,7 +17,7 @@ function titleParts(name: string) {
 
 <SiteHeader />
 <main class="flex-1 bg-background">
-  <div class="page-shell mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:flex lg:gap-10">
+  <div class="page-shell mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:flex lg:gap-10 lg:pb-24">
     <SectionRail />
     <div data-main-column class="mx-auto w-full min-w-0 max-w-3xl lg:mx-0">
       <header>
@@ -82,7 +82,7 @@ function titleParts(name: string) {
         </div>
       </section>
 
-      <section id="projekte" aria-labelledby="projekte-heading" class="mt-16 scroll-mt-20">
+      <section id="projekte" aria-labelledby="projekte-heading" class="mt-16 scroll-mt-20 lg:mt-20">
         <h2
           id="projekte-heading"
           class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
@@ -173,7 +173,7 @@ function titleParts(name: string) {
         </ul>
       </section>
 
-      <section id="ausbildung" aria-labelledby="ausbildung-heading" class="mt-16 scroll-mt-20">
+      <section id="ausbildung" aria-labelledby="ausbildung-heading" class="mt-16 scroll-mt-20 lg:mt-20">
         <h2
           id="ausbildung-heading"
           class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
@@ -195,7 +195,7 @@ function titleParts(name: string) {
         </ul>
       </section>
 
-      <section id="zertifikate" aria-labelledby="zertifikate-heading" class="mt-14 scroll-mt-20">
+      <section id="zertifikate" aria-labelledby="zertifikate-heading" class="mt-14 scroll-mt-20 lg:mt-20">
         <h2
           id="zertifikate-heading"
           class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
@@ -206,14 +206,14 @@ function titleParts(name: string) {
         <p class="mt-2 text-sm leading-snug text-muted-foreground">{copy.certificates.stack}</p>
       </section>
 
-      <section id="ziele" aria-labelledby="ziele-heading" class="mt-14 scroll-mt-20">
+      <section id="ziele" aria-labelledby="ziele-heading" class="mt-14 scroll-mt-20 lg:mt-20">
         <h2 id="ziele-heading" class="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
           {copy.goals.kicker}
         </h2>
         <p class="mt-4 max-w-prose text-sm leading-snug text-muted-foreground">{copy.goals.body}</p>
       </section>
 
-      <section id="kontakt" aria-labelledby="kontakt-heading" class="mt-14 scroll-mt-20">
+      <section id="kontakt" aria-labelledby="kontakt-heading" class="mt-14 scroll-mt-20 lg:mt-20">
         <div class="rounded-[var(--radius)] bg-muted px-4 py-5">
           <h2 id="kontakt-heading" class="font-display text-xl font-medium tracking-tight">
             {copy.contact.heading}
