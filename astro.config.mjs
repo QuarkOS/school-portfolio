@@ -1,3 +1,4 @@
+import { copyFile, mkdir } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -10,4 +11,17 @@ export default defineConfig({
     format: "file",
     inlineStylesheets: "always",
   },
+  integrations: [
+    {
+      name: "impressum-directory",
+      hooks: {
+        "astro:build:done": async ({ dir }) => {
+          // python3 -m http.server serves /impressum/ from impressum/index.html
+          // and 301s /impressum → /impressum/. Keep impressum.html too.
+          await mkdir(new URL("impressum/", dir), { recursive: true });
+          await copyFile(new URL("impressum.html", dir), new URL("impressum/index.html", dir));
+        },
+      },
+    },
+  ],
 });

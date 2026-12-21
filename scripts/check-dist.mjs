@@ -52,9 +52,18 @@ else {
   }
 }
 
+for (const html of texts.filter((_, i) => htmlCssJs[i].endsWith(".html"))) {
+  const footer = html.match(/<footer[\s\S]*?<\/footer>/i)?.[0] ?? "";
+  if (/Keine Tracker/i.test(footer)) {
+    errors.push("footer still mentions Keine Tracker");
+    break;
+  }
+}
+
 const required = [
   "index.html",
   "impressum.html",
+  "impressum/index.html",
   "404.html",
   "lebenslauf.pdf",
   "images/avatar.png",

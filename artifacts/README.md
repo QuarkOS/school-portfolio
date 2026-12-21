@@ -4,6 +4,8 @@ Screenshots of the German HTL portfolio (same visual system as emilioschwaiger.c
 
 | File | What |
 | --- | --- |
+| `htl-centered-rail-1280.png` | Homepage after rail trim (no Nach oben), 1280×800 |
+| `htl-centered-1280.png` | Homepage after centering + footer trim, 1280×800 |
 | `htl-desktop-final-1280.png` | Homepage after Projekte-first + Spring AI rewrite, 1280×800 |
 | `htl-desktop-1to1-1280.png` | Typography-only homepage, 1280×800 |
 | `htl-desktop-compact-1280.png` | Compact homepage, 1280×800 |
