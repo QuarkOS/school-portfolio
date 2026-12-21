@@ -271,39 +271,3 @@ function titleParts(name: string) {
   </div>
 </main>
 <SiteFooter />
-
-<script is:inline>
-  (function () {
-    var ids = ["ueber-mich", "projekte", "ausbildung", "zertifikate", "ziele", "kontakt"];
-    var links = Array.prototype.slice.call(document.querySelectorAll("[data-nav-section]"));
-    if (!("IntersectionObserver" in window) || links.length === 0) return;
-
-    function setCurrent(id) {
-      links.forEach(function (link) {
-        var match = link.getAttribute("data-nav-section") === id;
-        link.setAttribute("data-nav-current", match ? "true" : "false");
-        if (match) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    }
-
-    var visible = {};
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          visible[entry.target.id] = entry.isIntersecting && entry.intersectionRatio > 0;
-        });
-        var active = null;
-        ids.forEach(function (id) {
-          if (visible[id]) active = id;
-        });
-        if (active) setCurrent(active);
-      },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.15, 0.4] },
-    );
-    ids.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-  })();
-</script>
