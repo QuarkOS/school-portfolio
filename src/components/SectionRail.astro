@@ -32,8 +32,7 @@ import { nav, sections } from "../content";
     var links = Array.prototype.slice.call(document.querySelectorAll("[data-nav-section]"));
     if (links.length === 0) return;
 
-    var LINE = 0.28;
-    var BOTTOM_PX = 16;
+    var BASE_LINE = 0.25;
     var current = null;
 
     function setCurrent(id) {
@@ -60,23 +59,20 @@ import { nav, sections } from "../content";
       var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
       var maxScroll = Math.max(0, docH - vh);
 
-      if (maxScroll === 0 || scrollY >= maxScroll - BOTTOM_PX) {
+      if (maxScroll === 0 || scrollY >= maxScroll - 8) {
         return ids[ids.length - 1];
       }
 
-      var p = scrollY / maxScroll;
-      // Last ~25% of scroll: the trailing sections are short and never reach a
-      // top-of-viewport line. Walk Zertifikate → Ziele → Kontakt instead of
-      // sticking on Ausbildung until the bottom snap.
-      if (p >= 0.75) {
-        var local = (p - 0.75) / 0.25;
-        if (local >= 2 / 3) return "kontakt";
-        if (local >= 1 / 3) return "ziele";
-        return "zertifikate";
-      }
-
       var tops = sectionTops(scrollY);
-      var lineY = scrollY + vh * LINE;
+      var lastTop = tops[tops.length - 1];
+      var slideStart = Math.min(maxScroll, Math.max(0, lastTop - vh));
+      var lineY;
+      if (scrollY <= slideStart) {
+        lineY = scrollY + vh * BASE_LINE;
+      } else {
+        var t = maxScroll > slideStart ? Math.min(1, (scrollY - slideStart) / (maxScroll - slideStart)) : 1;
+        lineY = scrollY + vh * (BASE_LINE + (1 - BASE_LINE) * t);
+      }
       var idx = 0;
       for (var i = 0; i < tops.length; i++) {
         if (tops[i] <= lineY) idx = i;
@@ -98,6 +94,11 @@ import { nav, sections } from "../content";
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("hashchange", update);
-    update();
+    window.addEventListener("load", update);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", update);
+    } else {
+      update();
+    }
   })();
 </script>

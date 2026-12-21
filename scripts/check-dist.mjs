@@ -50,6 +50,9 @@ else {
   if (/data-set-locale|Language toggle|data-lang="en"/.test(index)) {
     errors.push("English language toggle still present");
   }
+  if (/p\s*>=\s*0\.75/.test(index)) {
+    errors.push("scroll-spy still uses p>=0.75 percentage shortcut");
+  }
 }
 
 for (const html of texts.filter((_, i) => htmlCssJs[i].endsWith(".html"))) {
