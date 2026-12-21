@@ -7,6 +7,12 @@ import SiteHeader from "./SiteHeader.astro";
 
 const [emailLocal, emailDomain] = person.email.split("@");
 const mailto = `mailto:${person.email}`;
+
+function titleParts(name: string) {
+  const lastSpace = name.lastIndexOf(" ");
+  if (lastSpace === -1) return { lead: "", last: name };
+  return { lead: name.slice(0, lastSpace + 1), last: name.slice(lastSpace + 1) };
+}
 ---
 
 <SiteHeader />
@@ -107,33 +113,50 @@ const mailto = `mailto:${person.email}`;
         </h2>
         <ul class="mt-4 border-t border-hair">
           {
-            copy.projects.items.map((project) => (
-              <li class="border-b border-hair py-4">
-                <div class="flex gap-4">
-                  {"image" in project && project.image ? (
-                    <img
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      width="112"
-                      height="112"
-                      class="hidden size-28 shrink-0 rounded-[var(--radius)] border border-hair bg-secondary object-cover md:block"
-                      loading="lazy"
-                    />
-                  ) : null}
-                  <div class="min-w-0 flex-1">
-                    <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4">
-                      <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            copy.projects.items.map((project) => {
+              const title = titleParts(project.name);
+              const hasFooter = project.tags.length > 0 || project.links.length > 0;
+              return (
+              <li class:list={["border-b border-hair", hasFooter ? "py-4" : "py-3"]}>
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4">
+                  <div class="min-w-0">
+                    <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      {"href" in project && project.href ? (
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="group font-medium break-words underline decoration-hair underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+                        >
+                          {title.lead}
+                          <span class="whitespace-nowrap">
+                            {title.last}
+                            <Icons
+                              name="arrow"
+                              class="ml-1 inline-block size-3 shrink-0 align-[-0.1em] text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                            />
+                          </span>
+                          <span class="sr-only"> ({nav.opensInNewTab})</span>
+                        </a>
+                      ) : (
                         <span class="font-medium">{project.name}</span>
-                        {"metric" in project && project.metric ? (
-                          <span class="font-mono text-xs tabular-nums text-mark">{project.metric}</span>
-                        ) : null}
-                      </p>
-                      <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                        {project.dates}
-                      </span>
-                    </div>
-                    <p class="mt-1 text-sm leading-snug text-muted-foreground">{project.body}</p>
-                    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                      )}
+                      {"metric" in project && project.metric ? (
+                        <span class="font-mono text-xs tabular-nums text-mark">{project.metric}</span>
+                      ) : null}
+                      {"status" in project && project.status ? (
+                        <span class="font-mono text-xs text-mark">{project.status}</span>
+                      ) : null}
+                    </p>
+                    <p class="mt-1 text-sm leading-snug break-words text-muted-foreground">{project.body}</p>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                    {project.dates}
+                  </span>
+                </div>
+                {hasFooter ? (
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-hair/70 pt-2.5">
+                    {project.tags.length > 0 ? (
                       <div class="flex flex-wrap items-center gap-1.5">
                         {project.tags.map((tag) => (
                           <span class="rounded-[var(--radius)] border border-hair px-2 py-0.5 font-mono text-[11px] leading-tight text-muted-foreground">
@@ -141,31 +164,33 @@ const mailto = `mailto:${person.email}`;
                           </span>
                         ))}
                       </div>
-                      <div class="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                    ) : (
+                      <div />
+                    )}
+                    {project.links.length > 0 ? (
+                      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                         {project.links.map((link) => (
                           <a
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="group inline-flex items-center gap-1 underline decoration-hair underline-offset-4 hover:text-foreground hover:decoration-foreground"
+                            class="group inline-flex min-h-6 items-center gap-1 underline decoration-hair underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
                           >
-                            {link.label}
+                            <span>{link.label}</span>
                             <Icons
                               name="arrow"
-                              class="size-3 shrink-0 text-muted-foreground group-hover:text-foreground"
+                              class="size-3 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
                             />
                             <span class="sr-only"> ({nav.opensInNewTab})</span>
                           </a>
                         ))}
-                        {"privateSource" in project && project.privateSource ? (
-                          <span>{copy.projects.privateSource}</span>
-                        ) : null}
                       </div>
-                    </div>
+                    ) : null}
                   </div>
-                </div>
+                ) : null}
               </li>
-            ))
+              );
+            })
           }
         </ul>
       </section>

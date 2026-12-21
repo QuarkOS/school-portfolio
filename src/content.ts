@@ -109,17 +109,13 @@ export const copy = {
   },
   projects: {
     kicker: "Projekte",
-    privateSource: "Quellcode privat",
     items: [
       {
         slug: "quarks-reroll",
         name: "Quark's Reroll",
         dates: "2026",
         metric: "3.618 Downloads",
-        image: {
-          src: "/images/projects/reroll.jpg",
-          alt: "Icon der Minecraft-Mod Quark's Reroll.",
-        },
+        href: links.villagerReroller,
         body: "Villager-Trades von Hand neu zu würfeln dauert. Die Java-Mod listet Trades und rollt den Arbeitsplatz, bis der Preis passt — Fabric, Forge, NeoForge. Dabei: eine Client-Mod über Loader und Versionen schiffen.",
         tags: ["Java", "Fabric", "Forge"],
         links: [
@@ -131,10 +127,7 @@ export const copy = {
         slug: "pixie",
         name: "Pixie",
         dates: "2026",
-        image: {
-          src: "/images/projects/pixie.png",
-          alt: "Pixie Sprite-Chat, 16×16-Sprites.",
-        },
+        href: links.pixie,
         body: "Pixel-Art von Hand ist langsam, große Bildmodelle malen Fotos. Pixie ist ein selbst trainiertes 16×16-Modell plus Chat. Gelernt: kleine Modelle und dass Rohsamples ohne Ranker unbrauchbar sind.",
         tags: ["Python", "PyTorch"],
         links: [
@@ -147,6 +140,7 @@ export const copy = {
         name: "Spring AI",
         dates: "2026",
         metric: "OSS-Beitrag",
+        href: links.springAiPr,
         body: "Jeder Anbieter nennt Finish-Reasons anders. PR #5190 fügt FinishReasonCategory hinzu, gemerged in Spring AI 2.1.0. Gelernt: wie ein großer OSS-Patch ins Release kommt.",
         tags: ["Java", "Spring AI"],
         links: [{ label: "PR #5190", href: links.springAiPr }],
@@ -155,10 +149,11 @@ export const copy = {
         slug: "amari",
         name: "Amari Lagersystem",
         dates: "2025–2026",
+        status: "Quellcode privat",
+        href: person.amariUrl,
         body: "Lager und Excel liefen von Hand. 2025 Lagersystem und IT-Support, 2026 Python/Excel/Finanz-Automatisierung.",
         tags: ["Python", "Excel", "SQL Server"],
         links: [{ label: "Amari", href: person.amariUrl }],
-        privateSource: true,
       },
     ],
   },

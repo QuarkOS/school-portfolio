@@ -40,7 +40,6 @@ Alles Sichtbare: **`src/content.ts`**.
 | Abschnitte, Projekte, Impressum | `copy` |
 | Lebenslauf | `public/lebenslauf.pdf` (Kopie vom Live-Repo, Stand 18. Dez. 2026, ohne Telefon) |
 | Avatar | `public/images/avatar.png` (GitHub-Katze, lokal) |
-| Projektbilder | `public/images/projects/` |
 
 Dann `npm run build`. Keine Telefonnummer. Immer **SpaceXSI** (nicht SpaceXAI).
 

@@ -59,8 +59,6 @@ const required = [
   "lebenslauf.pdf",
   "images/avatar.png",
   "images/grokbot.png",
-  "images/projects/pixie.png",
-  "images/projects/reroll.jpg",
   "fonts/syne-latin.woff2",
   "fonts/plex-sans-latin.woff2",
 ];

@@ -29,9 +29,19 @@
   width: calc(var(--spacing) * 11);
   height: calc(var(--spacing) * 11);
 }
-.size-28 {
-  width: calc(var(--spacing) * 28);
-  height: calc(var(--spacing) * 28);
+.min-h-6 {
+  min-height: calc(var(--spacing) * 6);
+}
+.inline-block {
+  display: inline-block;
+}
+.align-\[-0\.1em\] {
+  vertical-align: -0.1em;
+}
+.transition-transform {
+  transition-property: transform, translate, scale, rotate;
+  transition-duration: var(--default-transition-duration);
+  transition-timing-function: var(--default-transition-timing-function);
 }
 .min-h-11 {
   min-height: calc(var(--spacing) * 11);
@@ -44,9 +54,6 @@
 }
 .w-6 {
   width: calc(var(--spacing) * 6);
-}
-.w-28 {
-  width: calc(var(--spacing) * 28);
 }
 .w-40 {
   width: calc(var(--spacing) * 40);
